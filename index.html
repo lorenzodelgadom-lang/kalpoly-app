@@ -15,8 +15,8 @@
     * { box-sizing: border-box; }
     body { margin: 0; min-height: 100vh; background: #f3f4f6; color: #111827; }
     .app { max-width: 520px; margin: 0 auto; min-height: 100vh; padding: env(safe-area-inset-top) 16px calc(24px + env(safe-area-inset-bottom)); }
-    .tabs { padding-top: 18px; display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
-    .tab { border: 0; border-radius: 14px; padding: 13px 10px; font-size: 18px; font-weight: 800; background: #d1d5db; color: #111827; }
+    .tabs { padding-top: 18px; display: grid; grid-template-columns: repeat(4, 1fr); gap: 10px; }
+    .tab { border: 0; border-radius: 14px; padding: 13px 8px; font-size: 16px; font-weight: 800; background: #d1d5db; color: #111827; }
     .tab.active { background: #111827; color: white; }
     .panel { display: none; }
     .panel.active { display: block; }
@@ -33,6 +33,65 @@
     .fee-wrap { display: flex; justify-content: flex-end; align-items: center; gap: 7px; margin-bottom: 12px; font-size: 12px; color: #6b7280; }
     .fee-input { width: 78px; height: 30px; border: 1px solid #d1d5db; border-radius: 9px; padding: 0 8px; font-size: 14px; text-align: center; background: #f9fafb; color: #111827; outline: none; }
     .fee-input:focus { border-color: #111827; background: white; }
+    .lay-row { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; align-items: end; }
+    .lay-output { height: 54px; border: 2px solid #f4c430; border-radius: 14px; font-size: 22px; padding: 0 12px; background: #fff9bf; color: #111827; width: 100%; outline: none; }
+    .lay-output[readonly] { opacity: 1; -webkit-text-fill-color: #111827; }
+    .lay-note { margin-top: 14px; font-size: 13px; color: #6b7280; text-align: center; }
+    .play-pair { display: grid; grid-template-columns: minmax(0, 1fr) 118px; gap: 10px; align-items: end; }
+    .play-compact-input { width: 100%; height: 54px; border: 2px solid #d1d5db; border-radius: 14px; font-size: 22px; padding: 0 10px; outline: none; background: white; text-align: center; }
+    .play-compact-input:focus { border-color: #111827; }
+    .play-yellow { background: #fff9bf; border-color: #f4c430; box-shadow: 0 0 0 3px rgba(244,196,48,.18); }
+    .play-yellow[readonly] { opacity: 1; -webkit-text-fill-color: #111827; }
+    .play-manual-blue { background: #dff3ff; border-color: #7cc7ee; }
+    .play-manual-green { background: #e9f8e9; border-color: #9bd59b; }
+    .play-win { margin-top: 18px; }
+    .kp-pair { display: grid; grid-template-columns: minmax(0, 1fr) 118px 54px; gap: 10px; align-items: end; }
+    .kp-win { margin-top: 18px; }
+    .k-summary-inputs { margin-bottom: 18px; }
+    .k-summary-input-pair { display: grid; grid-template-columns: minmax(0, 1fr) 118px; gap: 10px; align-items: end; }
+    .lay-market-row { display: grid; grid-template-columns: minmax(0, 1fr) 102px 102px; gap: 10px; align-items: end; }
+    .lay-market-row .play-compact-input { font-size: 20px; padding: 0 8px; }
+    .lay-auto { background: #fff9bf; border-color: #f4c430; font-weight: 800; }
+    .k-summary-card { border-radius: 16px; padding: 14px; margin-top: 12px; }
+    .k-summary-green { background: #e9f8e9; border: 2px solid #9bd59b; }
+    .k-summary-red { background: #fdecec; border: 2px solid #efaaaa; }
+    .k-summary-orange { background: #fff1df; border: 2px solid #f1bd79; }
+    .k-summary-title { font-weight: 900; font-size: 16px; margin-bottom: 10px; }
+    .k-summary-grid { display: grid; grid-template-columns: minmax(0,1fr) 54px minmax(0,1fr); gap: 10px; align-items: end; }
+    .k-summary-output { width: 100%; height: 50px; border-radius: 12px; border: 2px solid rgba(17,24,39,.18); padding: 0 10px; font-size: 22px; background: rgba(255,255,255,.45); color: #111827; outline: none; }
+    .k-summary-output[readonly] { opacity: 1; -webkit-text-fill-color: #111827; }
+
+    .k-summary-card { padding: 10px 12px; margin-top: 9px; }
+    .k-summary-title { display: none; }
+    .k-summary-grid { gap: 7px; }
+    .k-summary-grid label { margin-bottom: 5px; font-size: 12px; }
+    .k-summary-output { height: 44px; font-size: 22px; padding: 0 8px; }
+    .k-summary-card .copy-square { width: 44px; height: 44px; flex-basis: 44px; font-size: 19px; border-radius: 11px; }
+    .k-summary-inputs { margin-bottom: 10px; }
+
+    .k-source-usd-active {
+      background: #cfead1 !important;
+      border-color: #5aa35f !important;
+      font-weight: 800 !important;
+    }
+    .k-source-eur-active {
+      background: #c9e8fb !important;
+      border-color: #4aa3d8 !important;
+      font-weight: 800 !important;
+    }
+
+    .k-result-usd {
+      background: #cfead1 !important;
+      border-color: #5aa35f !important;
+      font-weight: 800 !important;
+    }
+    .k-result-eur {
+      background: #c9e8fb !important;
+      border-color: #4aa3d8 !important;
+      font-weight: 800 !important;
+    }
+
+    .compact-label-center { text-align: center; }
   </style>
 </head>
 <body>
@@ -40,24 +99,140 @@
     <div class="tabs">
       <button class="tab active" data-tab="k" type="button">K</button>
       <button class="tab" data-tab="p" type="button">P</button>
+      <button class="tab" data-tab="klay" type="button">K lay</button>
+      <button class="tab" data-tab="play" type="button">P lay</button>
     </div>
 
     <section id="panel-k" class="panel active">
       <div class="card">
         <div class="field">
-          <label for="kUsdInput">Dólares ($)</label>
-          <div class="input-row">
-            <input id="kUsdInput" class="amount-input" aria-label="Dólares K" inputmode="decimal" autocomplete="off" placeholder="26,34" />
-            <button id="kCopyUsdBtn" class="copy-square" type="button" aria-label="Copiar dólares" disabled>⧉</button>
+          <div class="k-summary-input-pair">
+            <div>
+              <label for="ksumUsdInput">Dólares ($)</label>
+              <input id="ksumUsdInput" class="amount-input" aria-label="Dólares resumen K" inputmode="decimal" autocomplete="off" placeholder="10,00" />
+            </div>
+            <div>
+              <label class="compact-label-center" for="ksumBackInput">BACK</label>
+              <input id="ksumBackInput" class="play-compact-input play-manual-green" aria-label="BACK resumen K" inputmode="decimal" autocomplete="off" placeholder="11,00" />
+            </div>
           </div>
         </div>
 
         <div class="field">
-          <label for="kEurInput">Euros (€)</label>
-          <div class="input-row">
-            <input id="kEurInput" class="amount-input" aria-label="Euros K" inputmode="decimal" autocomplete="off" placeholder="11,60" />
-            <button id="kCopyEurBtn" class="copy-square" type="button" aria-label="Copiar euros" disabled>⧉</button>
+          <div class="k-summary-input-pair">
+            <div>
+              <label for="ksumEurInput">Euros (€)</label>
+              <input id="ksumEurInput" class="amount-input" aria-label="Euros resumen K" inputmode="decimal" autocomplete="off" placeholder="10,00" />
+            </div>
+            <div>
+              <label class="compact-label-center" for="ksumLayInput">LAY</label>
+              <input id="ksumLayInput" class="play-compact-input play-manual-blue" aria-label="LAY resumen K" inputmode="decimal" autocomplete="off" placeholder="8,80" />
+            </div>
           </div>
+        </div>
+
+        <div class="k-summary-card k-summary-green">
+          <div class="k-summary-grid">
+            <div>
+              <label id="ksumKAmountLabel" for="ksumKAmount">K win</label>
+              <input id="ksumKAmount" class="k-summary-output" readonly />
+            </div>
+            <div>
+              <label>&nbsp;</label>
+              <button id="ksumKCopyBtn" class="copy-square" type="button" aria-label="Copiar resultado K" disabled>⧉</button>
+            </div>
+            <div>
+              <label for="ksumKWin">WIN por win</label>
+              <input id="ksumKWin" class="k-summary-output" readonly />
+            </div>
+          </div>
+        </div>
+
+        <div class="k-summary-card k-summary-red">
+          <div class="k-summary-grid">
+            <div>
+              <label id="ksumLoseAmountLabel" for="ksumLoseAmount">K lose</label>
+              <input id="ksumLoseAmount" class="k-summary-output" readonly />
+            </div>
+            <div>
+              <label>&nbsp;</label>
+              <button id="ksumLoseCopyBtn" class="copy-square" type="button" aria-label="Copiar resultado K lose" disabled>⧉</button>
+            </div>
+            <div>
+              <label for="ksumLoseWin">WIN por lose</label>
+              <input id="ksumLoseWin" class="k-summary-output" readonly />
+            </div>
+          </div>
+        </div>
+
+        <div class="k-summary-card k-summary-orange">
+          <div class="k-summary-grid">
+            <div>
+              <label id="ksumMediumAmountLabel" for="ksumMediumAmount">K medium</label>
+              <input id="ksumMediumAmount" class="k-summary-output" readonly />
+            </div>
+            <div>
+              <label>&nbsp;</label>
+              <button id="ksumMediumCopyBtn" class="copy-square" type="button" aria-label="Copiar resultado K medium" disabled>⧉</button>
+            </div>
+            <div>
+              <label for="ksumMediumWin">WIN por medium</label>
+              <input id="ksumMediumWin" class="k-summary-output" readonly />
+            </div>
+          </div>
+        </div>
+
+        <div style="display:none">
+          <input id="kUsdInput" />
+          <input id="kEurInput" />
+          <input id="kBackInput" />
+          <input id="kLayInput" />
+          <input id="kWinOutput" />
+          <button id="kCopyUsdBtn" disabled></button>
+          <button id="kCopyEurBtn" disabled></button>
+        </div>
+      </div>
+    </section>
+
+    <section id="panel-kwin" class="panel">
+      <div class="card">
+        <div class="field">
+          <div class="kp-pair">
+            <div>
+              <label for="kwinUsdInput">Dólares ($)</label>
+              <input id="kwinUsdInput" class="amount-input" aria-label="Dólares K win" inputmode="decimal" autocomplete="off" placeholder="10,00" />
+            </div>
+            <div>
+              <label for="kwinBackInput">BACK</label>
+              <input id="kwinBackInput" class="play-compact-input play-manual-blue" aria-label="Cuota back K win" inputmode="decimal" autocomplete="off" placeholder="11,00" />
+            </div>
+            <div>
+              <label>&nbsp;</label>
+              <button id="kwinCopyUsdBtn" class="copy-square" type="button" aria-label="Copiar dólares K win" disabled>⧉</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="field">
+          <div class="kp-pair">
+            <div>
+              <label for="kwinEurInput">Euros (€)</label>
+              <input id="kwinEurInput" class="amount-input" aria-label="Euros K win" inputmode="decimal" autocomplete="off" placeholder="4,40" />
+            </div>
+            <div>
+              <label for="kwinLayInput">LAY</label>
+              <input id="kwinLayInput" class="play-compact-input play-manual-blue" aria-label="Cuota lay K win" inputmode="decimal" autocomplete="off" placeholder="8,80" />
+            </div>
+            <div>
+              <label>&nbsp;</label>
+              <button id="kwinCopyEurBtn" class="copy-square" type="button" aria-label="Copiar euros K win" disabled>⧉</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="kp-win">
+          <label for="kwinWinOutput">WIN (€)</label>
+          <input id="kwinWinOutput" class="amount-input play-yellow" aria-label="WIN K win" readonly />
         </div>
       </div>
     </section>
@@ -70,22 +245,386 @@
         </div>
 
         <div class="field">
-          <label for="pUsdInput">Dólares ($)</label>
-          <div class="input-row">
-            <input id="pUsdInput" class="amount-input" aria-label="Dólares P" inputmode="decimal" autocomplete="off" placeholder="17,55" />
-            <button id="pCopyUsdBtn" class="copy-square" type="button" aria-label="Copiar dólares" disabled>⧉</button>
+          <div class="k-summary-input-pair">
+            <div>
+              <label for="psumUsdInput">Dólares ($)</label>
+              <input id="psumUsdInput" class="amount-input" aria-label="Dólares resumen P" inputmode="decimal" autocomplete="off" placeholder="10,00" />
+            </div>
+            <div>
+              <label class="compact-label-center" for="psumBackInput">BACK</label>
+              <input id="psumBackInput" class="play-compact-input play-manual-green" aria-label="BACK resumen P" inputmode="decimal" autocomplete="off" placeholder="11,00" />
+            </div>
           </div>
         </div>
 
         <div class="field">
-          <label for="pEurInput">Euros (€)</label>
-          <div class="input-row">
-            <input id="pEurInput" class="amount-input" aria-label="Euros P" inputmode="decimal" autocomplete="off" placeholder="4,79" />
-            <button id="pCopyEurBtn" class="copy-square" type="button" aria-label="Copiar euros" disabled>⧉</button>
+          <div class="k-summary-input-pair">
+            <div>
+              <label for="psumEurInput">Euros (€)</label>
+              <input id="psumEurInput" class="amount-input" aria-label="Euros resumen P" inputmode="decimal" autocomplete="off" placeholder="10,00" />
+            </div>
+            <div>
+              <label class="compact-label-center" for="psumLayInput">LAY</label>
+              <input id="psumLayInput" class="play-compact-input play-manual-blue" aria-label="LAY resumen P" inputmode="decimal" autocomplete="off" placeholder="8,80" />
+            </div>
           </div>
+        </div>
+
+        <div class="k-summary-card k-summary-green">
+          <div class="k-summary-grid">
+            <div>
+              <label id="psumWinAmountLabel" for="psumWinAmount">P win</label>
+              <input id="psumWinAmount" class="k-summary-output" readonly />
+            </div>
+            <div>
+              <label>&nbsp;</label>
+              <button id="psumWinCopyBtn" class="copy-square" type="button" aria-label="Copiar resultado P win" disabled>⧉</button>
+            </div>
+            <div>
+              <label for="psumWinValue">WIN por win</label>
+              <input id="psumWinValue" class="k-summary-output" readonly />
+            </div>
+          </div>
+        </div>
+
+        <div class="k-summary-card k-summary-red">
+          <div class="k-summary-grid">
+            <div>
+              <label id="psumLoseAmountLabel" for="psumLoseAmount">P lose</label>
+              <input id="psumLoseAmount" class="k-summary-output" readonly />
+            </div>
+            <div>
+              <label>&nbsp;</label>
+              <button id="psumLoseCopyBtn" class="copy-square" type="button" aria-label="Copiar resultado P lose" disabled>⧉</button>
+            </div>
+            <div>
+              <label for="psumLoseWin">WIN por lose</label>
+              <input id="psumLoseWin" class="k-summary-output" readonly />
+            </div>
+          </div>
+        </div>
+
+        <div class="k-summary-card k-summary-orange">
+          <div class="k-summary-grid">
+            <div>
+              <label id="psumMediumAmountLabel" for="psumMediumAmount">P medium</label>
+              <input id="psumMediumAmount" class="k-summary-output" readonly />
+            </div>
+            <div>
+              <label>&nbsp;</label>
+              <button id="psumMediumCopyBtn" class="copy-square" type="button" aria-label="Copiar resultado P medium" disabled>⧉</button>
+            </div>
+            <div>
+              <label for="psumMediumWin">WIN por medium</label>
+              <input id="psumMediumWin" class="k-summary-output" readonly />
+            </div>
+          </div>
+        </div>
+
+        <div style="display:none">
+          <input id="pUsdInput" />
+          <input id="pEurInput" />
+          <input id="pBackInput" />
+          <input id="pLayInput" />
+          <input id="pWinOutput" />
+          <button id="pCopyUsdBtn" disabled></button>
+          <button id="pCopyEurBtn" disabled></button>
         </div>
       </div>
     </section>
+
+
+    <section id="panel-klose" class="panel">
+      <div class="card">
+        <div class="field">
+          <div class="kp-pair">
+            <div>
+              <label for="kloseUsdInput">Dólares ($)</label>
+              <input id="kloseUsdInput" class="amount-input" aria-label="Dólares K lose" inputmode="decimal" autocomplete="off" placeholder="10,00" />
+            </div>
+            <div>
+              <label for="kloseBackInput">BACK</label>
+              <input id="kloseBackInput" class="play-compact-input play-manual-blue" aria-label="Cuota back K lose" inputmode="decimal" autocomplete="off" placeholder="11,00" />
+            </div>
+            <div>
+              <label>&nbsp;</label>
+              <button id="kloseCopyUsdBtn" class="copy-square" type="button" aria-label="Copiar dólares K lose" disabled>⧉</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="field">
+          <div class="kp-pair">
+            <div>
+              <label for="kloseEurInput">Euros (€)</label>
+              <input id="kloseEurInput" class="amount-input" aria-label="Euros K lose" inputmode="decimal" autocomplete="off" placeholder="5,64" />
+            </div>
+            <div>
+              <label for="kloseLayInput">LAY</label>
+              <input id="kloseLayInput" class="play-compact-input play-manual-blue" aria-label="Cuota lay K lose" inputmode="decimal" autocomplete="off" placeholder="8,80" />
+            </div>
+            <div>
+              <label>&nbsp;</label>
+              <button id="kloseCopyEurBtn" class="copy-square" type="button" aria-label="Copiar euros K lose" disabled>⧉</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="kp-win">
+          <label for="kloseWinOutput">WIN (€) por lose</label>
+          <input id="kloseWinOutput" class="amount-input play-yellow" aria-label="WIN K lose" readonly />
+        </div>
+      </div>
+    </section>
+
+    <section id="panel-kmedium" class="panel">
+      <div class="card">
+        <div class="field">
+          <div class="kp-pair">
+            <div>
+              <label for="kmediumUsdInput">Dólares ($)</label>
+              <input id="kmediumUsdInput" class="amount-input" aria-label="Dólares K medium" inputmode="decimal" autocomplete="off" placeholder="9,29" />
+            </div>
+            <div>
+              <label for="kmediumBackInput">BACK</label>
+              <input id="kmediumBackInput" class="play-compact-input play-manual-blue" aria-label="Cuota back K medium" inputmode="decimal" autocomplete="off" placeholder="11,00" />
+            </div>
+            <div>
+              <label>&nbsp;</label>
+              <button id="kmediumCopyUsdBtn" class="copy-square" type="button" aria-label="Copiar dólares K medium" disabled>⧉</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="field">
+          <div class="kp-pair">
+            <div>
+              <label for="kmediumEurInput">Euros (€)</label>
+              <input id="kmediumEurInput" class="amount-input" aria-label="Euros K medium" inputmode="decimal" autocomplete="off" placeholder="5,00" />
+            </div>
+            <div>
+              <label for="kmediumLayInput">LAY</label>
+              <input id="kmediumLayInput" class="play-compact-input play-manual-blue" aria-label="Cuota lay K medium" inputmode="decimal" autocomplete="off" placeholder="8,80" />
+            </div>
+            <div>
+              <label>&nbsp;</label>
+              <button id="kmediumCopyEurBtn" class="copy-square" type="button" aria-label="Copiar euros K medium" disabled>⧉</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="kp-win">
+          <label for="kmediumWinOutput">WIN (€)</label>
+          <input id="kmediumWinOutput" class="amount-input play-yellow" aria-label="WIN K medium" readonly />
+        </div>
+      </div>
+    </section>
+
+    <section id="panel-klay" class="panel">
+      <div class="card">
+        <div class="field">
+          <div class="lay-market-row">
+            <div>
+              <label for="klaysumUsdInput">Dólares ($)</label>
+              <input id="klaysumUsdInput" class="amount-input" aria-label="Dólares resumen K lay" inputmode="decimal" autocomplete="off" placeholder="88,95" />
+            </div>
+            <div>
+              <label class="compact-label-center" for="klaysumMarketOddsInput">KALSHI</label>
+              <input id="klaysumMarketOddsInput" class="play-compact-input play-manual-green" aria-label="Cuota KALSHI resumen K lay" inputmode="decimal" autocomplete="off" placeholder="1,50" />
+            </div>
+            <div>
+              <label class="compact-label-center" for="klaysumOddsInput">LAY</label>
+              <input id="klaysumOddsInput" class="play-compact-input lay-auto" aria-label="Cuota LAY calculada resumen K lay" readonly />
+            </div>
+          </div>
+        </div>
+
+        <div class="field">
+          <div class="k-summary-input-pair">
+            <div>
+              <label for="klaysumEurInput">Euros (€)</label>
+              <input id="klaysumEurInput" class="amount-input" aria-label="Euros resumen K lay" inputmode="decimal" autocomplete="off" placeholder="144,84" />
+            </div>
+            <div>
+              <label class="compact-label-center" for="klaysumBackInput">BACK</label>
+              <input id="klaysumBackInput" class="play-compact-input play-manual-blue" aria-label="BACK resumen K lay" inputmode="decimal" autocomplete="off" placeholder="1,50" />
+            </div>
+          </div>
+        </div>
+
+        <div class="k-summary-card k-summary-green">
+          <div class="k-summary-grid">
+            <div><label id="klaysumWinAmountLabel" for="klaysumWinAmount">K lay win</label><input id="klaysumWinAmount" class="k-summary-output" readonly /></div>
+            <div><label>&nbsp;</label><button id="klaysumWinCopyBtn" class="copy-square" type="button" aria-label="Copiar K lay win" disabled>⧉</button></div>
+            <div><label for="klaysumWinValue">WIN por win</label><input id="klaysumWinValue" class="k-summary-output" readonly /></div>
+          </div>
+        </div>
+
+        <div class="k-summary-card k-summary-red">
+          <div class="k-summary-grid">
+            <div><label id="klaysumLoseAmountLabel" for="klaysumLoseAmount">K lay lose</label><input id="klaysumLoseAmount" class="k-summary-output" readonly /></div>
+            <div><label>&nbsp;</label><button id="klaysumLoseCopyBtn" class="copy-square" type="button" aria-label="Copiar K lay lose" disabled>⧉</button></div>
+            <div><label for="klaysumLoseValue">WIN por lose</label><input id="klaysumLoseValue" class="k-summary-output" readonly /></div>
+          </div>
+        </div>
+
+        <div class="k-summary-card k-summary-orange">
+          <div class="k-summary-grid">
+            <div><label id="klaysumMediumAmountLabel" for="klaysumMediumAmount">K lay medium</label><input id="klaysumMediumAmount" class="k-summary-output" readonly /></div>
+            <div><label>&nbsp;</label><button id="klaysumMediumCopyBtn" class="copy-square" type="button" aria-label="Copiar K lay medium" disabled>⧉</button></div>
+            <div><label for="klaysumMediumValue">WIN por medium</label><input id="klaysumMediumValue" class="k-summary-output" readonly /></div>
+          </div>
+        </div>
+
+        <div style="display:none">
+          <input id="klayEurInput" /><input id="klayBackInput" /><input id="klayUsdInput" />
+          <input id="klayConvertedOdds" /><input id="klayOddsInput" /><input id="klayWinOutput" />
+        </div>
+      </div>
+    </section>
+
+    <section id="panel-klaylose" class="panel">
+      <div class="card">
+        <div class="field">
+          <div class="play-pair">
+            <div>
+              <label for="klayloseEurInput">Euros (€)</label>
+              <input id="klayloseEurInput" class="amount-input" aria-label="Euros K lay lose" inputmode="decimal" autocomplete="off" placeholder="144,84" />
+            </div>
+            <div>
+              <label for="klayloseBackInput">BACK</label>
+              <input id="klayloseBackInput" class="play-compact-input play-manual-blue" aria-label="Cuota back K lay lose" inputmode="decimal" autocomplete="off" placeholder="1,50" />
+            </div>
+          </div>
+        </div>
+
+        <div class="field">
+          <div class="play-pair">
+            <div>
+              <label for="klayloseUsdInput">Dólares ($)</label>
+              <input id="klayloseUsdInput" class="amount-input" aria-label="Dólares K lay lose" inputmode="decimal" autocomplete="off" placeholder="" />
+            </div>
+            <div>
+              <label for="klayloseConvertedOdds">LAY conv.</label>
+              <input id="klayloseConvertedOdds" class="play-compact-input play-yellow" aria-label="Cuota lay convertida K lay lose" readonly />
+            </div>
+          </div>
+        </div>
+
+        <div class="field">
+          <label for="klayloseOddsInput">Cuota lay</label>
+          <input id="klayloseOddsInput" class="amount-input play-manual-blue" aria-label="Cuota lay K lose" inputmode="decimal" autocomplete="off" placeholder="4,80" />
+        </div>
+
+        <div class="play-win">
+          <label for="klayloseWinOutput">WIN por ganar el lay (€)</label>
+          <input id="klayloseWinOutput" class="amount-input play-yellow" aria-label="WIN por ganar el lay K" readonly />
+        </div>
+      </div>
+    </section>
+
+    <section id="panel-play" class="panel">
+      <div class="card">
+        <div class="fee-wrap"><span>Fee</span><span id="playFeeMirror"></span></div>
+        <div class="field">
+          <div class="lay-market-row">
+            <div>
+              <label for="playsumUsdInput">Dólares ($)</label>
+              <input id="playsumUsdInput" class="amount-input" aria-label="Dólares resumen P lay" inputmode="decimal" autocomplete="off" placeholder="88,95" />
+            </div>
+            <div>
+              <label class="compact-label-center" for="playsumMarketOddsInput">POLY</label>
+              <input id="playsumMarketOddsInput" class="play-compact-input play-manual-green" aria-label="Cuota POLY resumen P lay" inputmode="decimal" autocomplete="off" placeholder="1,50" />
+            </div>
+            <div>
+              <label class="compact-label-center" for="playsumOddsInput">LAY</label>
+              <input id="playsumOddsInput" class="play-compact-input lay-auto" aria-label="Cuota LAY calculada resumen P lay" readonly />
+            </div>
+          </div>
+        </div>
+
+        <div class="field">
+          <div class="k-summary-input-pair">
+            <div>
+              <label for="playsumEurInput">Euros (€)</label>
+              <input id="playsumEurInput" class="amount-input" aria-label="Euros resumen P lay" inputmode="decimal" autocomplete="off" placeholder="144,84" />
+            </div>
+            <div>
+              <label class="compact-label-center" for="playsumBackInput">BACK</label>
+              <input id="playsumBackInput" class="play-compact-input play-manual-blue" aria-label="BACK resumen P lay" inputmode="decimal" autocomplete="off" placeholder="1,50" />
+            </div>
+          </div>
+        </div>
+
+        <div class="k-summary-card k-summary-green">
+          <div class="k-summary-grid">
+            <div><label id="playsumWinAmountLabel" for="playsumWinAmount">P lay win</label><input id="playsumWinAmount" class="k-summary-output" readonly /></div>
+            <div><label>&nbsp;</label><button id="playsumWinCopyBtn" class="copy-square" type="button" aria-label="Copiar P lay win" disabled>⧉</button></div>
+            <div><label for="playsumWinValue">WIN por win</label><input id="playsumWinValue" class="k-summary-output" readonly /></div>
+          </div>
+        </div>
+
+        <div class="k-summary-card k-summary-red">
+          <div class="k-summary-grid">
+            <div><label id="playsumLoseAmountLabel" for="playsumLoseAmount">P lay lose</label><input id="playsumLoseAmount" class="k-summary-output" readonly /></div>
+            <div><label>&nbsp;</label><button id="playsumLoseCopyBtn" class="copy-square" type="button" aria-label="Copiar P lay lose" disabled>⧉</button></div>
+            <div><label for="playsumLoseValue">WIN por lose</label><input id="playsumLoseValue" class="k-summary-output" readonly /></div>
+          </div>
+        </div>
+
+        <div class="k-summary-card k-summary-orange">
+          <div class="k-summary-grid">
+            <div><label id="playsumMediumAmountLabel" for="playsumMediumAmount">P lay medium</label><input id="playsumMediumAmount" class="k-summary-output" readonly /></div>
+            <div><label>&nbsp;</label><button id="playsumMediumCopyBtn" class="copy-square" type="button" aria-label="Copiar P lay medium" disabled>⧉</button></div>
+            <div><label for="playsumMediumValue">WIN por medium</label><input id="playsumMediumValue" class="k-summary-output" readonly /></div>
+          </div>
+        </div>
+
+        <div style="display:none">
+          <input id="playEurInput" /><input id="playBackInput" /><input id="playUsdInput" />
+          <input id="playConvertedOdds" /><input id="playOddsInput" /><input id="playWinOutput" />
+        </div>
+      </div>
+    </section>
+
+    <section id="panel-playlose" class="panel">
+      <div class="card">
+        <div class="field">
+          <div class="play-pair">
+            <div>
+              <label for="playloseEurInput">Euros (€)</label>
+              <input id="playloseEurInput" class="amount-input" aria-label="Euros P lay lose" inputmode="decimal" autocomplete="off" placeholder="144,84" />
+            </div>
+            <div>
+              <label for="playloseBackInput">BACK</label>
+              <input id="playloseBackInput" class="play-compact-input play-manual-blue" aria-label="Cuota back P lay lose" inputmode="decimal" autocomplete="off" placeholder="1,50" />
+            </div>
+          </div>
+        </div>
+
+        <div class="field">
+          <div class="play-pair">
+            <div>
+              <label for="playloseUsdInput">Dólares ($)</label>
+              <input id="playloseUsdInput" class="amount-input" aria-label="Dólares P lay lose" inputmode="decimal" autocomplete="off" placeholder="" />
+            </div>
+            <div>
+              <label for="playloseConvertedOdds">LAY conv.</label>
+              <input id="playloseConvertedOdds" class="play-compact-input play-yellow" aria-label="Cuota lay convertida P lay lose" readonly />
+            </div>
+          </div>
+        </div>
+
+        <div class="field">
+          <label for="playloseOddsInput">Cuota lay</label>
+          <input id="playloseOddsInput" class="amount-input play-manual-blue" aria-label="Cuota lay P lose" inputmode="decimal" autocomplete="off" placeholder="4,80" />
+        </div>
+
+        <div class="play-win">
+          <label for="playloseWinOutput">WIN por ganar el lay (€)</label>
+          <input id="playloseWinOutput" class="amount-input play-yellow" aria-label="WIN por ganar el lay" readonly />
+        </div>
+      </div>
   </main>
 
   <script>
@@ -116,6 +655,10 @@
 
     function ceil2(n) {
       return Math.ceil((n - Number.EPSILON) * 100) / 100;
+    }
+
+    function floor2(n) {
+      return Math.floor((n + Number.EPSILON) * 100) / 100;
     }
 
     async function refreshUsdEurRate(force = false) {
@@ -179,6 +722,7 @@
           el.eurInput.value = ceil2(finalValue).toFixed(2);
         }
         updateCopyButtons(mode);
+        await updateModeWin(mode);
       } catch (e) {
         el.eurInput.value = '';
       }
@@ -201,10 +745,624 @@
           el.usdInput.value = ceil2(finalValue).toFixed(2);
         }
         updateCopyButtons(mode);
+        await updateModeWin(mode);
       } catch (e) {
         el.usdInput.value = '';
       }
     }
+
+    function parseModeOdds(mode, kind) {
+      const id = mode + (kind === 'back' ? 'BackInput' : 'LayInput');
+      const el = document.getElementById(id);
+      if (!el) return null;
+      const raw = el.value.trim().replace(',', '.');
+      const value = Number(raw);
+      return Number.isFinite(value) && value > 1 ? value : null;
+    }
+
+    async function updateModeWin(mode) {
+      const usdInput = document.getElementById(mode + 'UsdInput');
+      const eurInput = document.getElementById(mode + 'EurInput');
+      const winOutput = document.getElementById(mode + 'WinOutput');
+
+      if (!usdInput || !eurInput || !winOutput) return;
+
+      const usd = parseAmount(usdInput.value);
+      const eur = parseAmount(eurInput.value);
+      const back = parseModeOdds(mode, 'back');
+      const lay = parseModeOdds(mode, 'lay');
+
+      if (usd === null || eur === null || back === null || lay === null) {
+        winOutput.value = '';
+        return;
+      }
+
+      try {
+        const rate = await getUsdEurRate();
+
+        // Beneficio del BACK en USD.
+        let backProfitUsd = usd * (back - 1);
+
+        // En P la fee configurable forma parte del importe efectivo.
+        if (mode === 'p') backProfitUsd *= parseFee();
+
+        // Pasamos el beneficio BACK a EUR.
+        const backProfitEur = backProfitUsd * rate;
+
+        // Coste del LAY en EUR: importe mostrado × (LAY - 1) × 2.
+        const layCostEur = eur * (lay - 1) * 2;
+
+        winOutput.value = (backProfitEur - layCostEur).toFixed(2);
+      } catch (e) {
+        winOutput.value = '';
+      }
+    }
+
+
+    const kSummaryState = { timer: null, activeSource: null };
+
+    function parseKSummary(id) {
+      const raw = document.getElementById(id).value.trim().replace(',', '.');
+      const value = Number(raw);
+      return Number.isFinite(value) ? value : null;
+    }
+
+    function clearKSummaryOutputs() {
+      ['ksumKAmount','ksumKWin','ksumLoseAmount','ksumLoseWin','ksumMediumAmount','ksumMediumWin']
+        .forEach(id => document.getElementById(id).value = '');
+    }
+
+    function updateKSummaryCopyButtons() {
+      const pairs = [
+        ['ksumKAmount','ksumKCopyBtn'],
+        ['ksumLoseAmount','ksumLoseCopyBtn'],
+        ['ksumMediumAmount','ksumMediumCopyBtn']
+      ];
+      pairs.forEach(([inputId, btnId]) => {
+        const input = document.getElementById(inputId);
+        const btn = document.getElementById(btnId);
+        btn.disabled = !input.value.trim();
+        btn.classList.remove('copied');
+        btn.textContent = '⧉';
+      });
+    }
+
+    async function copyKSummaryResult(inputId, btnId) {
+      const input = document.getElementById(inputId);
+      const btn = document.getElementById(btnId);
+      const value = input.value.trim();
+      if (!value || btn.disabled) return;
+
+      try {
+        if (navigator.clipboard && window.isSecureContext) {
+          await navigator.clipboard.writeText(value);
+        } else {
+          const temp = document.createElement('textarea');
+          temp.value = value;
+          temp.setAttribute('readonly', '');
+          temp.style.position = 'fixed';
+          temp.style.opacity = '0';
+          document.body.appendChild(temp);
+          temp.select();
+          document.execCommand('copy');
+          document.body.removeChild(temp);
+        }
+
+        btn.classList.add('copied');
+        btn.textContent = '✓';
+        setTimeout(() => {
+          btn.classList.remove('copied');
+          btn.textContent = '⧉';
+        }, 1200);
+      } catch (e) {}
+    }
+
+    function setKSummaryResultLabels(source) {
+      const suffix = source === 'eur' ? ' (KALSHI)' : ' (BF)';
+      document.getElementById('ksumKAmountLabel').textContent = 'K win' + suffix;
+      document.getElementById('ksumLoseAmountLabel').textContent = 'K lose' + suffix;
+      document.getElementById('ksumMediumAmountLabel').textContent = 'K medium' + suffix;
+    }
+
+    function setKSummarySourceStyle(source) {
+      const usd = document.getElementById('ksumUsdInput');
+      const back = document.getElementById('ksumBackInput');
+      const eur = document.getElementById('ksumEurInput');
+      const lay = document.getElementById('ksumLayInput');
+
+      [usd, back].forEach(el => el.classList.remove('k-source-usd-active'));
+      [eur, lay].forEach(el => el.classList.remove('k-source-eur-active'));
+
+      if (source === 'usd') {
+        [usd, back].forEach(el => el.classList.add('k-source-usd-active'));
+      } else if (source === 'eur') {
+        [eur, lay].forEach(el => el.classList.add('k-source-eur-active'));
+      }
+    }
+
+    function setKSummaryResultStyle(source) {
+      const resultInputs = [
+        document.getElementById('ksumKAmount'),
+        document.getElementById('ksumLoseAmount'),
+        document.getElementById('ksumMediumAmount')
+      ];
+
+      resultInputs.forEach(el => {
+        el.classList.remove('k-result-usd', 'k-result-eur');
+      });
+
+      if (source === 'eur') {
+        // Si escribimos EUR, los resultados son USD -> verde oscuro.
+        resultInputs.forEach(el => el.classList.add('k-result-usd'));
+      } else if (source === 'usd') {
+        // Si escribimos USD, los resultados son EUR -> azul oscuro.
+        resultInputs.forEach(el => el.classList.add('k-result-eur'));
+      }
+    }
+
+    async function calculateKSummary() {
+      const back = parseKSummary('ksumBackInput');
+      const lay = parseKSummary('ksumLayInput');
+
+      if (back === null || back <= 1 || lay === null || lay <= 1 || !kSummaryState.activeSource) {
+        clearKSummaryOutputs();
+        updateKSummaryCopyButtons();
+        return;
+      }
+
+      try {
+        const rate = await getUsdEurRate();
+
+        if (kSummaryState.activeSource === 'eur') {
+          const eur = parseAmount(document.getElementById('ksumEurInput').value);
+
+          if (eur === null) {
+            clearKSummaryOutputs();
+            return;
+          }
+
+          setKSummaryResultLabels('eur');
+
+          // K normal: misma fórmula exacta que la pestaña K al escribir EUR.
+          const kUsdRaw = (eur * 0.975 * 2) / rate;
+          const kUsd = ceil2(kUsdRaw);
+          const kWin = (kUsd * (back - 1) * rate) - (eur * (lay - 1) * 2);
+
+          document.getElementById('ksumKAmount').value = kUsd.toFixed(2);
+          document.getElementById('ksumKWin').value = kWin.toFixed(2);
+
+          // K lose: misma fórmula exacta que K lose al escribir EUR.
+          const loseUsdRaw = (((eur * 2) * (lay - 1)) / rate) / (back - 1);
+          const loseUsd = ceil2(loseUsdRaw);
+          const loseWin = (eur * 0.975 * 2) - (loseUsd * rate);
+
+          document.getElementById('ksumLoseAmount').value = loseUsd.toFixed(2);
+          document.getElementById('ksumLoseWin').value = loseWin.toFixed(2);
+
+          // K medium: punto donde WIN normal = WIN lose.
+          const mediumUsdRaw = (eur * ((2 * (lay - 1)) + 1.95)) / (rate * back);
+          const mediumUsd = ceil2(mediumUsdRaw);
+          const mediumWin = (mediumUsdRaw * (back - 1) * rate) - (eur * (lay - 1) * 2);
+
+          document.getElementById('ksumMediumAmount').value = mediumUsd.toFixed(2);
+          document.getElementById('ksumMediumWin').value = mediumWin.toFixed(2);
+
+        } else {
+          const usd = parseAmount(document.getElementById('ksumUsdInput').value);
+
+          if (usd === null) {
+            clearKSummaryOutputs();
+            return;
+          }
+
+          setKSummaryResultLabels('usd');
+
+          // K normal: misma fórmula exacta que K al escribir USD.
+          const kEurRaw = ((usd * rate) / 2) * 1.026;
+          const kEur = ceil2(kEurRaw);
+          const kWin = (usd * (back - 1) * rate) - (kEur * (lay - 1) * 2);
+
+          document.getElementById('ksumKAmount').value = kEur.toFixed(2);
+          document.getElementById('ksumKWin').value = kWin.toFixed(2);
+
+          // K lose: misma fórmula exacta que K lose al escribir USD.
+          const backProfitUsd = usd * (back - 1);
+          const backProfitEur = backProfitUsd * rate;
+          const loseEurRaw = (backProfitEur / (lay - 1)) / 2;
+          const loseEur = ceil2(loseEurRaw);
+          const loseWin = (loseEur * 0.975 * 2) - (usd * rate);
+
+          document.getElementById('ksumLoseAmount').value = loseEur.toFixed(2);
+          document.getElementById('ksumLoseWin').value = loseWin.toFixed(2);
+
+          // K medium: fórmula inversa exacta.
+          const mediumEurRaw = (usd * rate * back) / ((2 * (lay - 1)) + 1.95);
+          const mediumEur = ceil2(mediumEurRaw);
+          const mediumWin = (usd * (back - 1) * rate) - (mediumEurRaw * (lay - 1) * 2);
+
+          document.getElementById('ksumMediumAmount').value = mediumEur.toFixed(2);
+          document.getElementById('ksumMediumWin').value = mediumWin.toFixed(2);
+        }
+
+        updateKSummaryCopyButtons();
+
+      } catch (e) {
+        clearKSummaryOutputs();
+        updateKSummaryCopyButtons();
+      }
+    }
+
+    function recalculateKSummary() {
+      clearTimeout(kSummaryState.timer);
+      kSummaryState.timer = setTimeout(calculateKSummary, 120);
+    }
+
+    document.getElementById('ksumUsdInput').addEventListener('input', () => {
+      kSummaryState.activeSource = 'usd';
+      document.getElementById('ksumEurInput').value = '';
+      const hasValue = document.getElementById('ksumUsdInput').value.trim();
+      setKSummarySourceStyle(hasValue ? 'usd' : null);
+      setKSummaryResultStyle(hasValue ? 'usd' : null);
+      recalculateKSummary();
+    });
+
+    document.getElementById('ksumEurInput').addEventListener('input', () => {
+      kSummaryState.activeSource = 'eur';
+      document.getElementById('ksumUsdInput').value = '';
+      const hasValue = document.getElementById('ksumEurInput').value.trim();
+      setKSummarySourceStyle(hasValue ? 'eur' : null);
+      setKSummaryResultStyle(hasValue ? 'eur' : null);
+      recalculateKSummary();
+    });
+
+    document.getElementById('ksumBackInput').addEventListener('input', recalculateKSummary);
+    document.getElementById('ksumLayInput').addEventListener('input', recalculateKSummary);
+
+    document.getElementById('ksumKCopyBtn').addEventListener('click', () => copyKSummaryResult('ksumKAmount', 'ksumKCopyBtn'));
+    document.getElementById('ksumLoseCopyBtn').addEventListener('click', () => copyKSummaryResult('ksumLoseAmount', 'ksumLoseCopyBtn'));
+    document.getElementById('ksumMediumCopyBtn').addEventListener('click', () => copyKSummaryResult('ksumMediumAmount', 'ksumMediumCopyBtn'));
+
+
+    const pSummaryState = { timer: null, activeSource: null };
+
+    function parsePSummary(id) {
+      const raw = document.getElementById(id).value.trim().replace(',', '.');
+      const value = Number(raw);
+      return Number.isFinite(value) ? value : null;
+    }
+
+    function clearPSummaryOutputs() {
+      ['psumWinAmount','psumWinValue','psumLoseAmount','psumLoseWin','psumMediumAmount','psumMediumWin']
+        .forEach(id => document.getElementById(id).value = '');
+    }
+
+    function updatePSummaryCopyButtons() {
+      const pairs = [
+        ['psumWinAmount','psumWinCopyBtn'],
+        ['psumLoseAmount','psumLoseCopyBtn'],
+        ['psumMediumAmount','psumMediumCopyBtn']
+      ];
+      pairs.forEach(([inputId, btnId]) => {
+        const input = document.getElementById(inputId);
+        const btn = document.getElementById(btnId);
+        btn.disabled = !input.value.trim();
+        btn.classList.remove('copied');
+        btn.textContent = '⧉';
+      });
+    }
+
+    function setPSummaryResultLabels(source) {
+      const suffix = source === 'eur' ? ' (POLY)' : ' (BF)';
+      document.getElementById('psumWinAmountLabel').textContent = 'P win' + suffix;
+      document.getElementById('psumLoseAmountLabel').textContent = 'P lose' + suffix;
+      document.getElementById('psumMediumAmountLabel').textContent = 'P medium' + suffix;
+    }
+
+    function setPSummarySourceStyle(source) {
+      const usd = document.getElementById('psumUsdInput');
+      const back = document.getElementById('psumBackInput');
+      const eur = document.getElementById('psumEurInput');
+      const lay = document.getElementById('psumLayInput');
+
+      [usd, back].forEach(el => el.classList.remove('k-source-usd-active'));
+      [eur, lay].forEach(el => el.classList.remove('k-source-eur-active'));
+
+      if (source === 'usd') {
+        [usd, back].forEach(el => el.classList.add('k-source-usd-active'));
+      } else if (source === 'eur') {
+        [eur, lay].forEach(el => el.classList.add('k-source-eur-active'));
+      }
+    }
+
+    function setPSummaryResultStyle(source) {
+      const resultInputs = [
+        document.getElementById('psumWinAmount'),
+        document.getElementById('psumLoseAmount'),
+        document.getElementById('psumMediumAmount')
+      ];
+      resultInputs.forEach(el => el.classList.remove('k-result-usd', 'k-result-eur'));
+
+      if (source === 'eur') {
+        resultInputs.forEach(el => el.classList.add('k-result-usd'));
+      } else if (source === 'usd') {
+        resultInputs.forEach(el => el.classList.add('k-result-eur'));
+      }
+    }
+
+    async function calculatePSummary() {
+      const back = parsePSummary('psumBackInput');
+      const lay = parsePSummary('psumLayInput');
+      const fee = parseFee();
+
+      if (back === null || back <= 1 || lay === null || lay <= 1 || !pSummaryState.activeSource) {
+        clearPSummaryOutputs();
+        updatePSummaryCopyButtons();
+        return;
+      }
+
+      try {
+        const rate = await getUsdEurRate();
+
+        if (pSummaryState.activeSource === 'eur') {
+          const eur = parseAmount(document.getElementById('psumEurInput').value);
+          if (eur === null) {
+            clearPSummaryOutputs();
+            updatePSummaryCopyButtons();
+            return;
+          }
+
+          setPSummaryResultLabels('eur');
+
+          // P win: misma conversión que P al escribir EUR, incluyendo fee POLY.
+          const winUsdRaw = ((eur * 0.975 * 2) / rate) / fee;
+          const winUsd = ceil2(winUsdRaw);
+          const winValue = (winUsd * (back - 1) * fee * rate) - (eur * (lay - 1) * 2);
+          document.getElementById('psumWinAmount').value = winUsd.toFixed(2);
+          document.getElementById('psumWinValue').value = winValue.toFixed(2);
+
+          // P lose: igualamos beneficio BACK de POLY y responsabilidad del LAY.
+          const loseUsdRaw = (((eur * 2) * (lay - 1)) / rate) / (fee * (back - 1));
+          const loseUsd = ceil2(loseUsdRaw);
+          const loseWin = (eur * 0.975 * 2) - (loseUsd * fee * rate);
+          document.getElementById('psumLoseAmount').value = loseUsd.toFixed(2);
+          document.getElementById('psumLoseWin').value = loseWin.toFixed(2);
+
+          // P medium: punto donde WIN normal = WIN lose.
+          const mediumUsdRaw = (eur * ((2 * (lay - 1)) + 1.95)) / (fee * rate * back);
+          const mediumUsd = ceil2(mediumUsdRaw);
+          const mediumWin = (mediumUsdRaw * (back - 1) * fee * rate) - (eur * (lay - 1) * 2);
+          document.getElementById('psumMediumAmount').value = mediumUsd.toFixed(2);
+          document.getElementById('psumMediumWin').value = mediumWin.toFixed(2);
+
+        } else {
+          const usd = parseAmount(document.getElementById('psumUsdInput').value);
+          if (usd === null) {
+            clearPSummaryOutputs();
+            updatePSummaryCopyButtons();
+            return;
+          }
+
+          setPSummaryResultLabels('usd');
+
+          // P win: misma conversión que P al escribir USD, incluyendo fee POLY.
+          const winEurRaw = (((usd * fee) * rate) / 2) * 1.026;
+          const winEur = ceil2(winEurRaw);
+          const winValue = (usd * (back - 1) * fee * rate) - (winEur * (lay - 1) * 2);
+          document.getElementById('psumWinAmount').value = winEur.toFixed(2);
+          document.getElementById('psumWinValue').value = winValue.toFixed(2);
+
+          // P lose.
+          const backProfitEur = usd * (back - 1) * fee * rate;
+          const loseEurRaw = (backProfitEur / (lay - 1)) / 2;
+          const loseEur = ceil2(loseEurRaw);
+          const loseWin = (loseEur * 0.975 * 2) - (usd * fee * rate);
+          document.getElementById('psumLoseAmount').value = loseEur.toFixed(2);
+          document.getElementById('psumLoseWin').value = loseWin.toFixed(2);
+
+          // P medium: inversa exacta.
+          const mediumEurRaw = (usd * fee * rate * back) / ((2 * (lay - 1)) + 1.95);
+          const mediumEur = ceil2(mediumEurRaw);
+          const mediumWin = (usd * (back - 1) * fee * rate) - (mediumEurRaw * (lay - 1) * 2);
+          document.getElementById('psumMediumAmount').value = mediumEur.toFixed(2);
+          document.getElementById('psumMediumWin').value = mediumWin.toFixed(2);
+        }
+
+        updatePSummaryCopyButtons();
+      } catch (e) {
+        clearPSummaryOutputs();
+        updatePSummaryCopyButtons();
+      }
+    }
+
+    function recalculatePSummary() {
+      clearTimeout(pSummaryState.timer);
+      pSummaryState.timer = setTimeout(calculatePSummary, 120);
+    }
+
+    document.getElementById('psumUsdInput').addEventListener('input', () => {
+      pSummaryState.activeSource = 'usd';
+      document.getElementById('psumEurInput').value = '';
+      const hasValue = document.getElementById('psumUsdInput').value.trim();
+      setPSummarySourceStyle(hasValue ? 'usd' : null);
+      setPSummaryResultStyle(hasValue ? 'usd' : null);
+      recalculatePSummary();
+    });
+
+    document.getElementById('psumEurInput').addEventListener('input', () => {
+      pSummaryState.activeSource = 'eur';
+      document.getElementById('psumUsdInput').value = '';
+      const hasValue = document.getElementById('psumEurInput').value.trim();
+      setPSummarySourceStyle(hasValue ? 'eur' : null);
+      setPSummaryResultStyle(hasValue ? 'eur' : null);
+      recalculatePSummary();
+    });
+
+    document.getElementById('psumBackInput').addEventListener('input', recalculatePSummary);
+    document.getElementById('psumLayInput').addEventListener('input', recalculatePSummary);
+    document.getElementById('psumWinCopyBtn').addEventListener('click', () => copyKSummaryResult('psumWinAmount', 'psumWinCopyBtn'));
+    document.getElementById('psumLoseCopyBtn').addEventListener('click', () => copyKSummaryResult('psumLoseAmount', 'psumLoseCopyBtn'));
+    document.getElementById('psumMediumCopyBtn').addEventListener('click', () => copyKSummaryResult('psumMediumAmount', 'psumMediumCopyBtn'));
+
+    const kWinState = { activeSource: null, usdTimer: null, eurTimer: null };
+
+    function parseKWinDecimal(id) {
+      const raw = document.getElementById(id).value.trim().replace(',', '.');
+      const value = Number(raw);
+      return Number.isFinite(value) ? value : null;
+    }
+
+    function parseKWinBack() {
+      const value = parseKWinDecimal('kwinBackInput');
+      return value !== null && value > 1 ? value : null;
+    }
+
+    function parseKWinLay() {
+      const value = parseKWinDecimal('kwinLayInput');
+      return value !== null && value > 1 ? value : null;
+    }
+
+    function setKWinHighlight(target) {
+      const usd = document.getElementById('kwinUsdInput');
+      const eur = document.getElementById('kwinEurInput');
+
+      usd.classList.remove('result-highlight');
+      eur.classList.remove('result-highlight');
+
+      if (target === 'usd') usd.classList.add('result-highlight');
+      if (target === 'eur') eur.classList.add('result-highlight');
+
+      updateKWinCopyButtons();
+    }
+
+    function updateKWinCopyButtons() {
+      const usdBtn = document.getElementById('kwinCopyUsdBtn');
+      const eurBtn = document.getElementById('kwinCopyEurBtn');
+      const usd = document.getElementById('kwinUsdInput').value.trim();
+      const eur = document.getElementById('kwinEurInput').value.trim();
+
+      usdBtn.disabled = !(kWinState.activeSource === 'eur' && usd);
+      eurBtn.disabled = !(kWinState.activeSource === 'usd' && eur);
+    }
+
+    async function updateKWinWin() {
+      const usd = parseAmount(document.getElementById('kwinUsdInput').value);
+      const eur = parseAmount(document.getElementById('kwinEurInput').value);
+      const back = parseKWinBack();
+      const lay = parseKWinLay();
+      const out = document.getElementById('kwinWinOutput');
+
+      if (usd === null || eur === null || back === null || lay === null) {
+        out.value = '';
+        return;
+      }
+
+      try {
+        const rate = await getUsdEurRate();
+        const backProfitEur = usd * (back - 1) * rate;
+        const layCostEur = eur * (lay - 1) * 2;
+        out.value = (backProfitEur - layCostEur).toFixed(2);
+      } catch (e) {
+        out.value = '';
+      }
+    }
+
+    async function calculateKWinFromUsd() {
+      const usdInput = document.getElementById('kwinUsdInput');
+      const eurInput = document.getElementById('kwinEurInput');
+      const usd = parseAmount(usdInput.value);
+
+      if (usd === null) {
+        eurInput.value = '';
+        document.getElementById('kwinWinOutput').value = '';
+        updateKWinCopyButtons();
+        return;
+      }
+
+      try {
+        const rate = await getUsdEurRate();
+        const eur = ((usd * rate) / 2) * 1.026;
+        eurInput.value = eur.toFixed(2);
+        setKWinHighlight('eur');
+        await updateKWinWin();
+      } catch (e) {
+        eurInput.value = '';
+        document.getElementById('kwinWinOutput').value = '';
+      }
+    }
+
+    async function calculateKWinFromEur() {
+      const usdInput = document.getElementById('kwinUsdInput');
+      const eurInput = document.getElementById('kwinEurInput');
+      const eur = parseAmount(eurInput.value);
+
+      if (eur === null) {
+        usdInput.value = '';
+        document.getElementById('kwinWinOutput').value = '';
+        updateKWinCopyButtons();
+        return;
+      }
+
+      try {
+        const rate = await getUsdEurRate();
+        const usd = (eur * 0.975 * 2) / rate;
+        usdInput.value = usd.toFixed(2);
+        setKWinHighlight('usd');
+        await updateKWinWin();
+      } catch (e) {
+        usdInput.value = '';
+        document.getElementById('kwinWinOutput').value = '';
+      }
+    }
+
+    async function copyKWinValue(target) {
+      const input = document.getElementById(target === 'usd' ? 'kwinUsdInput' : 'kwinEurInput');
+      const btn = document.getElementById(target === 'usd' ? 'kwinCopyUsdBtn' : 'kwinCopyEurBtn');
+      const value = input.value.trim();
+
+      if (!value || btn.disabled) return;
+
+      try {
+        if (navigator.clipboard && window.isSecureContext) {
+          await navigator.clipboard.writeText(value);
+        } else {
+          const temp = document.createElement('textarea');
+          temp.value = value;
+          temp.setAttribute('readonly', '');
+          temp.style.position = 'fixed';
+          temp.style.opacity = '0';
+          document.body.appendChild(temp);
+          temp.select();
+          document.execCommand('copy');
+          document.body.removeChild(temp);
+        }
+
+        btn.classList.add('copied');
+        btn.textContent = '✓';
+        setTimeout(() => {
+          btn.classList.remove('copied');
+          btn.textContent = '⧉';
+        }, 1200);
+      } catch (e) {}
+    }
+
+    document.getElementById('kwinUsdInput').addEventListener('input', () => {
+      kWinState.activeSource = 'usd';
+      setKWinHighlight(document.getElementById('kwinUsdInput').value.trim() ? 'eur' : null);
+      clearTimeout(kWinState.usdTimer);
+      kWinState.usdTimer = setTimeout(calculateKWinFromUsd, 150);
+    });
+
+    document.getElementById('kwinEurInput').addEventListener('input', () => {
+      kWinState.activeSource = 'eur';
+      setKWinHighlight(document.getElementById('kwinEurInput').value.trim() ? 'usd' : null);
+      clearTimeout(kWinState.eurTimer);
+      kWinState.eurTimer = setTimeout(calculateKWinFromEur, 150);
+    });
+
+    document.getElementById('kwinBackInput').addEventListener('input', updateKWinWin);
+    document.getElementById('kwinLayInput').addEventListener('input', updateKWinWin);
+    document.getElementById('kwinCopyUsdBtn').addEventListener('click', () => copyKWinValue('usd'));
+    document.getElementById('kwinCopyEurBtn').addEventListener('click', () => copyKWinValue('eur'));
 
     function wireMode(mode) {
       const el = ids(mode);
@@ -245,6 +1403,13 @@
     wireMode('k');
     wireMode('p');
 
+    ['kBackInput','kLayInput'].forEach(id => {
+      document.getElementById(id).addEventListener('input', () => updateModeWin('k'));
+    });
+    ['pBackInput','pLayInput'].forEach(id => {
+      document.getElementById(id).addEventListener('input', () => updateModeWin('p'));
+    });
+
     document.getElementById('kCopyUsdBtn').addEventListener('click', () => copyValue('k', 'usd'));
     document.getElementById('kCopyEurBtn').addEventListener('click', () => copyValue('k', 'eur'));
     document.getElementById('pCopyUsdBtn').addEventListener('click', () => copyValue('p', 'usd'));
@@ -255,10 +1420,1129 @@
       const source = state.p.activeSource;
       if (source === 'usd' && ids('p').usdInput.value.trim()) calculateFromUsd('p');
       if (source === 'eur' && ids('p').eurInput.value.trim()) calculateFromEur('p');
+      updateModeWin('p');
+      recalculatePSummary();
+      if (playState.activeSource === 'eur' && document.getElementById('playEurInput')?.value.trim()) calculatePlayFromEur();
+      else if (playState.activeSource === 'usd' && document.getElementById('playUsdInput')?.value.trim()) calculatePlayFromUsd();
+
+      if (playLoseState.activeSource === 'eur' && document.getElementById('playloseEurInput')?.value.trim()) calculatePlayLoseFromEur();
+      else if (playLoseState.activeSource === 'usd' && document.getElementById('playloseUsdInput')?.value.trim()) calculatePlayLoseFromUsd();
     });
 
     const savedFee = localStorage.getItem('pFee');
     if (savedFee) document.getElementById('pFeeInput').value = savedFee;
+
+
+    const kLoseState = { activeSource: null, usdTimer: null, eurTimer: null };
+
+    function parseKLoseDecimal(id) {
+      const raw = document.getElementById(id).value.trim().replace(',', '.');
+      const value = Number(raw);
+      return Number.isFinite(value) ? value : null;
+    }
+
+    function parseKLoseBack() {
+      const value = parseKLoseDecimal('kloseBackInput');
+      return value !== null && value > 1 ? value : null;
+    }
+
+    function parseKLoseLay() {
+      const value = parseKLoseDecimal('kloseLayInput');
+      return value !== null && value > 1 ? value : null;
+    }
+
+    function setKLoseHighlight(target) {
+      const usd = document.getElementById('kloseUsdInput');
+      const eur = document.getElementById('kloseEurInput');
+      usd.classList.remove('result-highlight');
+      eur.classList.remove('result-highlight');
+      if (target === 'usd') usd.classList.add('result-highlight');
+      if (target === 'eur') eur.classList.add('result-highlight');
+      updateKLoseCopyButtons();
+    }
+
+    function updateKLoseCopyButtons() {
+      const usdBtn = document.getElementById('kloseCopyUsdBtn');
+      const eurBtn = document.getElementById('kloseCopyEurBtn');
+      const usd = document.getElementById('kloseUsdInput').value.trim();
+      const eur = document.getElementById('kloseEurInput').value.trim();
+      usdBtn.disabled = !(kLoseState.activeSource === 'eur' && usd);
+      eurBtn.disabled = !(kLoseState.activeSource === 'usd' && eur);
+    }
+
+    function updateKLoseWin(usd, eur, rate) {
+      const out = document.getElementById('kloseWinOutput');
+      if (usd === null || eur === null) {
+        out.value = '';
+        return;
+      }
+      const eurNet = eur * 0.975 * 2;
+      const usdStakeEur = usd * rate;
+      out.value = (eurNet - usdStakeEur).toFixed(2);
+    }
+
+    async function calculateKLoseFromUsd() {
+      const usdInput = document.getElementById('kloseUsdInput');
+      const eurInput = document.getElementById('kloseEurInput');
+      const usd = parseAmount(usdInput.value);
+      const back = parseKLoseBack();
+      const lay = parseKLoseLay();
+
+      if (usd === null || back === null || lay === null) {
+        eurInput.value = '';
+        document.getElementById('kloseWinOutput').value = '';
+        updateKLoseCopyButtons();
+        return;
+      }
+
+      try {
+        const rate = await getUsdEurRate();
+        const backProfitUsd = usd * (back - 1);
+        const backProfitEur = backProfitUsd * rate;
+        const eurRaw = (backProfitEur / (lay - 1)) / 2;
+        const eurResult = ceil2(eurRaw);
+
+        eurInput.value = eurResult.toFixed(2);
+        setKLoseHighlight('eur');
+        updateKLoseWin(usd, eurResult, rate);
+      } catch (e) {
+        eurInput.value = '';
+        document.getElementById('kloseWinOutput').value = '';
+      }
+    }
+
+    async function calculateKLoseFromEur() {
+      const usdInput = document.getElementById('kloseUsdInput');
+      const eurInput = document.getElementById('kloseEurInput');
+      const eur = parseAmount(eurInput.value);
+      const back = parseKLoseBack();
+      const lay = parseKLoseLay();
+
+      if (eur === null || back === null || lay === null) {
+        usdInput.value = '';
+        document.getElementById('kloseWinOutput').value = '';
+        updateKLoseCopyButtons();
+        return;
+      }
+
+      try {
+        const rate = await getUsdEurRate();
+        const usdRaw = (((eur * 2) * (lay - 1)) / rate) / (back - 1);
+        const usdResult = ceil2(usdRaw);
+
+        usdInput.value = usdResult.toFixed(2);
+        setKLoseHighlight('usd');
+        updateKLoseWin(usdResult, eur, rate);
+      } catch (e) {
+        usdInput.value = '';
+        document.getElementById('kloseWinOutput').value = '';
+      }
+    }
+
+    document.getElementById('kloseUsdInput').addEventListener('input', () => {
+      kLoseState.activeSource = 'usd';
+      setKLoseHighlight(document.getElementById('kloseUsdInput').value.trim() ? 'eur' : null);
+      clearTimeout(kLoseState.usdTimer);
+      kLoseState.usdTimer = setTimeout(calculateKLoseFromUsd, 150);
+    });
+
+    document.getElementById('kloseEurInput').addEventListener('input', () => {
+      kLoseState.activeSource = 'eur';
+      setKLoseHighlight(document.getElementById('kloseEurInput').value.trim() ? 'usd' : null);
+      clearTimeout(kLoseState.eurTimer);
+      kLoseState.eurTimer = setTimeout(calculateKLoseFromEur, 150);
+    });
+
+    document.getElementById('kloseBackInput').addEventListener('input', () => {
+      if (kLoseState.activeSource === 'usd') calculateKLoseFromUsd();
+      else if (kLoseState.activeSource === 'eur') calculateKLoseFromEur();
+    });
+
+    document.getElementById('kloseLayInput').addEventListener('input', () => {
+      if (kLoseState.activeSource === 'usd') calculateKLoseFromUsd();
+      else if (kLoseState.activeSource === 'eur') calculateKLoseFromEur();
+    });
+
+
+    const kMediumState = { activeSource: null, usdTimer: null, eurTimer: null };
+
+    function parseKMediumDecimal(id) {
+      const raw = document.getElementById(id).value.trim().replace(',', '.');
+      const value = Number(raw);
+      return Number.isFinite(value) ? value : null;
+    }
+
+    function parseKMediumBack() {
+      const value = parseKMediumDecimal('kmediumBackInput');
+      return value !== null && value > 1 ? value : null;
+    }
+
+    function parseKMediumLay() {
+      const value = parseKMediumDecimal('kmediumLayInput');
+      return value !== null && value > 1 ? value : null;
+    }
+
+    function setKMediumHighlight(target) {
+      const usd = document.getElementById('kmediumUsdInput');
+      const eur = document.getElementById('kmediumEurInput');
+
+      usd.classList.remove('result-highlight');
+      eur.classList.remove('result-highlight');
+
+      if (target === 'usd') usd.classList.add('result-highlight');
+      if (target === 'eur') eur.classList.add('result-highlight');
+
+      updateKMediumCopyButtons();
+    }
+
+    function updateKMediumCopyButtons() {
+      const usdBtn = document.getElementById('kmediumCopyUsdBtn');
+      const eurBtn = document.getElementById('kmediumCopyEurBtn');
+      const usd = document.getElementById('kmediumUsdInput').value.trim();
+      const eur = document.getElementById('kmediumEurInput').value.trim();
+
+      usdBtn.disabled = !(kMediumState.activeSource === 'eur' && usd);
+      eurBtn.disabled = !(kMediumState.activeSource === 'usd' && eur);
+    }
+
+    function calculateKMediumCommonWin(usdRaw, eur, back, lay, rate) {
+      const out = document.getElementById('kmediumWinOutput');
+
+      if ([usdRaw, eur, back, lay, rate].some(v => v === null || !Number.isFinite(v))) {
+        out.value = '';
+        return;
+      }
+
+      // En el punto medium:
+      // WIN normal = USD × (BACK-1) × cambio - EUR × (LAY-1) × 2
+      const winNormal = (usdRaw * (back - 1) * rate) - (eur * (lay - 1) * 2);
+
+      // Debe coincidir con:
+      // WIN lose = EUR × 0,975 × 2 - USD × cambio
+      out.value = winNormal.toFixed(2);
+    }
+
+    async function calculateKMediumFromEur() {
+      const usdInput = document.getElementById('kmediumUsdInput');
+      const eurInput = document.getElementById('kmediumEurInput');
+
+      const eur = parseAmount(eurInput.value);
+      const back = parseKMediumBack();
+      const lay = parseKMediumLay();
+
+      if (eur === null || back === null || lay === null) {
+        usdInput.value = '';
+        document.getElementById('kmediumWinOutput').value = '';
+        updateKMediumCopyButtons();
+        return;
+      }
+
+      try {
+        const rate = await getUsdEurRate();
+
+        // Igualamos:
+        // K normal: USD×(BACK-1)×rate - EUR×(LAY-1)×2
+        // K lose:   EUR×0,975×2 - USD×rate
+        //
+        // Resultado:
+        // USD = EUR × [2×(LAY-1) + 1,95] / (rate × BACK)
+        const usdRaw = (eur * ((2 * (lay - 1)) + 1.95)) / (rate * back);
+        const usdDisplay = ceil2(usdRaw);
+
+        usdInput.value = usdDisplay.toFixed(2);
+        setKMediumHighlight('usd');
+
+        // El WIN se calcula con el punto teórico exacto, antes del redondeo visual.
+        calculateKMediumCommonWin(usdRaw, eur, back, lay, rate);
+      } catch (e) {
+        usdInput.value = '';
+        document.getElementById('kmediumWinOutput').value = '';
+      }
+    }
+
+    async function calculateKMediumFromUsd() {
+      const usdInput = document.getElementById('kmediumUsdInput');
+      const eurInput = document.getElementById('kmediumEurInput');
+
+      const usd = parseAmount(usdInput.value);
+      const back = parseKMediumBack();
+      const lay = parseKMediumLay();
+
+      if (usd === null || back === null || lay === null) {
+        eurInput.value = '';
+        document.getElementById('kmediumWinOutput').value = '';
+        updateKMediumCopyButtons();
+        return;
+      }
+
+      try {
+        const rate = await getUsdEurRate();
+
+        // Inversa exacta:
+        // EUR = USD × rate × BACK / [2×(LAY-1) + 1,95]
+        const eurRaw = (usd * rate * back) / ((2 * (lay - 1)) + 1.95);
+        const eurDisplay = ceil2(eurRaw);
+
+        eurInput.value = eurDisplay.toFixed(2);
+        setKMediumHighlight('eur');
+
+        // El WIN se calcula con el punto teórico exacto.
+        calculateKMediumCommonWin(usd, eurRaw, back, lay, rate);
+      } catch (e) {
+        eurInput.value = '';
+        document.getElementById('kmediumWinOutput').value = '';
+      }
+    }
+
+    async function copyKMediumValue(target) {
+      const input = document.getElementById(target === 'usd' ? 'kmediumUsdInput' : 'kmediumEurInput');
+      const btn = document.getElementById(target === 'usd' ? 'kmediumCopyUsdBtn' : 'kmediumCopyEurBtn');
+      const value = input.value.trim();
+
+      if (!value || btn.disabled) return;
+
+      try {
+        if (navigator.clipboard && window.isSecureContext) {
+          await navigator.clipboard.writeText(value);
+        } else {
+          const temp = document.createElement('textarea');
+          temp.value = value;
+          temp.setAttribute('readonly', '');
+          temp.style.position = 'fixed';
+          temp.style.opacity = '0';
+          document.body.appendChild(temp);
+          temp.select();
+          document.execCommand('copy');
+          document.body.removeChild(temp);
+        }
+
+        btn.classList.add('copied');
+        btn.textContent = '✓';
+
+        setTimeout(() => {
+          btn.classList.remove('copied');
+          btn.textContent = '⧉';
+        }, 1200);
+      } catch (e) {}
+    }
+
+    document.getElementById('kmediumUsdInput').addEventListener('input', () => {
+      kMediumState.activeSource = 'usd';
+      setKMediumHighlight(document.getElementById('kmediumUsdInput').value.trim() ? 'eur' : null);
+
+      clearTimeout(kMediumState.usdTimer);
+      kMediumState.usdTimer = setTimeout(calculateKMediumFromUsd, 150);
+    });
+
+    document.getElementById('kmediumEurInput').addEventListener('input', () => {
+      kMediumState.activeSource = 'eur';
+      setKMediumHighlight(document.getElementById('kmediumEurInput').value.trim() ? 'usd' : null);
+
+      clearTimeout(kMediumState.eurTimer);
+      kMediumState.eurTimer = setTimeout(calculateKMediumFromEur, 150);
+    });
+
+    document.getElementById('kmediumBackInput').addEventListener('input', () => {
+      if (kMediumState.activeSource === 'usd') calculateKMediumFromUsd();
+      else if (kMediumState.activeSource === 'eur') calculateKMediumFromEur();
+    });
+
+    document.getElementById('kmediumLayInput').addEventListener('input', () => {
+      if (kMediumState.activeSource === 'usd') calculateKMediumFromUsd();
+      else if (kMediumState.activeSource === 'eur') calculateKMediumFromEur();
+    });
+
+    document.getElementById('kmediumCopyUsdBtn').addEventListener('click', () => copyKMediumValue('usd'));
+    document.getElementById('kmediumCopyEurBtn').addEventListener('click', () => copyKMediumValue('eur'));
+
+    const kLayState = { activeSource: null, timer: null };
+
+    function parseKLayDecimal(id) {
+      const raw = document.getElementById(id).value.trim().replace(',', '.');
+      const value = Number(raw);
+      return Number.isFinite(value) ? value : null;
+    }
+
+    function parseKLayOdds() {
+      const odds = parseKLayDecimal('klayOddsInput');
+      return odds !== null && odds > 1 ? odds : null;
+    }
+
+    function parseKLayBackOdds() {
+      const odds = parseKLayDecimal('klayBackInput');
+      return odds !== null && odds >= 1 ? odds : null;
+    }
+
+    function setKLayHighlight(target) {
+      const eurInput = document.getElementById('klayEurInput');
+      const usdInput = document.getElementById('klayUsdInput');
+      eurInput.classList.remove('result-highlight');
+      usdInput.classList.remove('result-highlight');
+      if (target === 'eur') eurInput.classList.add('result-highlight');
+      if (target === 'usd') usdInput.classList.add('result-highlight');
+    }
+
+    function updateKLayConvertedLay() {
+      const converted = document.getElementById('klayConvertedOdds');
+      const layOdds = parseKLayOdds();
+      if (layOdds === null) converted.value = '';
+      else converted.value = (layOdds / (layOdds - 1)).toFixed(4).replace('.', ',');
+    }
+
+    function updateKLayWin(eur, usdResult, rate) {
+      const winOutput = document.getElementById('klayWinOutput');
+      const backOdds = parseKLayBackOdds();
+
+      if (eur === null || usdResult === null || backOdds === null) {
+        winOutput.value = '';
+        return;
+      }
+
+      const grossBackWinEur = eur * 2 * (backOdds - 1);
+      const netBackWinEur = grossBackWinEur * 0.975;
+
+      // K lay: sin fee.
+      const layCostEur = Number((usdResult * rate).toFixed(2));
+      const winEur = netBackWinEur - layCostEur;
+
+      winOutput.value = winEur.toFixed(2);
+    }
+
+    async function calculateKLayFromEur() {
+      const eurInput = document.getElementById('klayEurInput');
+      const usdInput = document.getElementById('klayUsdInput');
+
+      const eur = parseAmount(eurInput.value);
+      const layOdds = parseKLayOdds();
+      updateKLayConvertedLay();
+
+      if (eur === null || layOdds === null) {
+        usdInput.value = '';
+        document.getElementById('klayWinOutput').value = '';
+        return;
+      }
+
+      try {
+        const rate = await getUsdEurRate();
+        const usdBeforeLay = (eur * 2) / rate;
+        const usdResultRaw = usdBeforeLay / (layOdds - 1);
+        const usdResult = ceil2(usdResultRaw);
+
+        usdInput.value = usdResult.toFixed(2);
+        setKLayHighlight('usd');
+        updateKLayWin(eur, usdResult, rate);
+      } catch (e) {
+        usdInput.value = '';
+        document.getElementById('klayWinOutput').value = '';
+      }
+    }
+
+    async function calculateKLayFromUsd() {
+      const eurInput = document.getElementById('klayEurInput');
+      const usdInput = document.getElementById('klayUsdInput');
+
+      const usd = parseAmount(usdInput.value);
+      const layOdds = parseKLayOdds();
+      updateKLayConvertedLay();
+
+      if (usd === null || layOdds === null) {
+        eurInput.value = '';
+        document.getElementById('klayWinOutput').value = '';
+        return;
+      }
+
+      try {
+        const rate = await getUsdEurRate();
+        const eurResult = (usd * (layOdds - 1) * rate) / 2;
+
+        eurInput.value = eurResult.toFixed(2);
+        setKLayHighlight('eur');
+        updateKLayWin(eurResult, usd, rate);
+      } catch (e) {
+        eurInput.value = '';
+        document.getElementById('klayWinOutput').value = '';
+      }
+    }
+
+    function recalculateKLay() {
+      clearTimeout(kLayState.timer);
+      kLayState.timer = setTimeout(() => {
+        if (kLayState.activeSource === 'eur') calculateKLayFromEur();
+        else if (kLayState.activeSource === 'usd') calculateKLayFromUsd();
+        else updateKLayConvertedLay();
+      }, 150);
+    }
+
+    document.getElementById('klayEurInput').addEventListener('input', () => {
+      kLayState.activeSource = 'eur';
+      setKLayHighlight(document.getElementById('klayEurInput').value.trim() ? 'usd' : null);
+      recalculateKLay();
+    });
+
+    document.getElementById('klayUsdInput').addEventListener('input', () => {
+      kLayState.activeSource = 'usd';
+      setKLayHighlight(document.getElementById('klayUsdInput').value.trim() ? 'eur' : null);
+      recalculateKLay();
+    });
+
+    document.getElementById('klayBackInput').addEventListener('input', recalculateKLay);
+    document.getElementById('klayOddsInput').addEventListener('input', recalculateKLay);
+
+    const kLayLoseState = { activeSource: null, timer: null };
+
+    function parseKLayLoseDecimal(id) {
+      const raw = document.getElementById(id).value.trim().replace(',', '.');
+      const value = Number(raw);
+      return Number.isFinite(value) ? value : null;
+    }
+
+    function parseKLayLoseLayOdds() {
+      const odds = parseKLayLoseDecimal('klayloseOddsInput');
+      return odds !== null && odds > 1 ? odds : null;
+    }
+
+    function parseKLayLoseBackOdds() {
+      const odds = parseKLayLoseDecimal('klayloseBackInput');
+      return odds !== null && odds > 1 ? odds : null;
+    }
+
+    function setKLayLoseHighlight(target) {
+      const eurInput = document.getElementById('klayloseEurInput');
+      const usdInput = document.getElementById('klayloseUsdInput');
+      eurInput.classList.remove('result-highlight');
+      usdInput.classList.remove('result-highlight');
+      if (target === 'eur') eurInput.classList.add('result-highlight');
+      if (target === 'usd') usdInput.classList.add('result-highlight');
+    }
+
+    function updateKLayLoseConvertedLay() {
+      const converted = document.getElementById('klayloseConvertedOdds');
+      const layOdds = parseKLayLoseLayOdds();
+      if (layOdds === null) converted.value = '';
+      else converted.value = (layOdds / (layOdds - 1)).toFixed(4).replace('.', ',');
+    }
+
+    function updateKLayLoseWin(eur, usd, rate) {
+      const out = document.getElementById('klayloseWinOutput');
+      const layOdds = parseKLayLoseLayOdds();
+
+      if (eur === null || usd === null || layOdds === null) {
+        out.value = '';
+        return;
+      }
+
+      // Sin fee: mismo WIN que P lay lose, pero usando USD directo.
+      const layWinUsd = usd * (layOdds - 1);
+      const layWinEur = layWinUsd * rate;
+      const winEur = layWinEur - (eur * 2);
+
+      out.value = winEur.toFixed(2);
+    }
+
+    async function calculateKLayLoseFromEur() {
+      const eurInput = document.getElementById('klayloseEurInput');
+      const usdInput = document.getElementById('klayloseUsdInput');
+
+      const eur = parseAmount(eurInput.value);
+      const backOdds = parseKLayLoseBackOdds();
+      updateKLayLoseConvertedLay();
+
+      if (eur === null || backOdds === null) {
+        usdInput.value = '';
+        document.getElementById('klayloseWinOutput').value = '';
+        return;
+      }
+
+      try {
+        const rate = await getUsdEurRate();
+
+        // Sin fee: EUR × 2 × (BACK - 1), convertido directamente a USD.
+        const backProfitEur = eur * 2 * (backOdds - 1);
+        const usdResult = ceil2(backProfitEur / rate);
+
+        usdInput.value = usdResult.toFixed(2);
+        setKLayLoseHighlight('usd');
+        updateKLayLoseWin(eur, usdResult, rate);
+      } catch (e) {
+        usdInput.value = '';
+        document.getElementById('klayloseWinOutput').value = '';
+      }
+    }
+
+    async function calculateKLayLoseFromUsd() {
+      const eurInput = document.getElementById('klayloseEurInput');
+      const usdInput = document.getElementById('klayloseUsdInput');
+
+      const usd = parseAmount(usdInput.value);
+      const backOdds = parseKLayLoseBackOdds();
+      updateKLayLoseConvertedLay();
+
+      if (usd === null || backOdds === null) {
+        eurInput.value = '';
+        document.getElementById('klayloseWinOutput').value = '';
+        return;
+      }
+
+      try {
+        const rate = await getUsdEurRate();
+
+        // Inversa sin fee.
+        const eurResult = (usd * rate) / (2 * (backOdds - 1));
+
+        eurInput.value = eurResult.toFixed(2);
+        setKLayLoseHighlight('eur');
+        updateKLayLoseWin(eurResult, usd, rate);
+      } catch (e) {
+        eurInput.value = '';
+        document.getElementById('klayloseWinOutput').value = '';
+      }
+    }
+
+    function recalculateKLayLose() {
+      clearTimeout(kLayLoseState.timer);
+      kLayLoseState.timer = setTimeout(() => {
+        if (kLayLoseState.activeSource === 'eur') calculateKLayLoseFromEur();
+        else if (kLayLoseState.activeSource === 'usd') calculateKLayLoseFromUsd();
+        else updateKLayLoseConvertedLay();
+      }, 150);
+    }
+
+    document.getElementById('klayloseEurInput').addEventListener('input', () => {
+      kLayLoseState.activeSource = 'eur';
+      setKLayLoseHighlight(document.getElementById('klayloseEurInput').value.trim() ? 'usd' : null);
+      recalculateKLayLose();
+    });
+
+    document.getElementById('klayloseUsdInput').addEventListener('input', () => {
+      kLayLoseState.activeSource = 'usd';
+      setKLayLoseHighlight(document.getElementById('klayloseUsdInput').value.trim() ? 'eur' : null);
+      recalculateKLayLose();
+    });
+
+    document.getElementById('klayloseBackInput').addEventListener('input', recalculateKLayLose);
+    document.getElementById('klayloseOddsInput').addEventListener('input', recalculateKLayLose);
+
+    const playState = { activeSource: null, timer: null };
+
+    function parsePlayDecimal(id) {
+      const raw = document.getElementById(id).value.trim().replace(',', '.');
+      const value = Number(raw);
+      return Number.isFinite(value) ? value : null;
+    }
+
+    function parseLayOdds() {
+      const odds = parsePlayDecimal('playOddsInput');
+      return odds !== null && odds > 1 ? odds : null;
+    }
+
+    function parseBackOdds() {
+      const odds = parsePlayDecimal('playBackInput');
+      return odds !== null && odds >= 1 ? odds : null;
+    }
+
+    function setPlayHighlight(target) {
+      const eurInput = document.getElementById('playEurInput');
+      const usdInput = document.getElementById('playUsdInput');
+      eurInput.classList.remove('result-highlight');
+      usdInput.classList.remove('result-highlight');
+      if (target === 'eur') eurInput.classList.add('result-highlight');
+      if (target === 'usd') usdInput.classList.add('result-highlight');
+    }
+
+    function updatePlayConvertedLay() {
+      const converted = document.getElementById('playConvertedOdds');
+      const layOdds = parseLayOdds();
+      if (layOdds === null) converted.value = '';
+      else converted.value = (layOdds / (layOdds - 1)).toFixed(4).replace('.', ',');
+    }
+
+    function updatePlayWin(eur, usdResult, rate) {
+      const winOutput = document.getElementById('playWinOutput');
+      const backOdds = parseBackOdds();
+
+      if (eur === null || usdResult === null || backOdds === null) {
+        winOutput.value = '';
+        return;
+      }
+
+      const grossBackWinEur = eur * 2 * (backOdds - 1);
+      const netBackWinEur = grossBackWinEur * 0.975;
+
+      // La fee es la misma configurable en la pestaña P.
+      const fee = parseFee();
+      const usdWithFee = usdResult * fee;
+      const layCostEur = Number((usdWithFee * rate).toFixed(2));
+
+      const winEur = netBackWinEur - layCostEur;
+      winOutput.value = winEur.toFixed(2);
+    }
+
+    async function calculatePlayFromEur() {
+      const eurInput = document.getElementById('playEurInput');
+      const usdInput = document.getElementById('playUsdInput');
+
+      const eur = parseAmount(eurInput.value);
+      const layOdds = parseLayOdds();
+      updatePlayConvertedLay();
+
+      if (eur === null || layOdds === null) {
+        usdInput.value = '';
+        document.getElementById('playWinOutput').value = '';
+        return;
+      }
+
+      try {
+        const rate = await getUsdEurRate();
+
+        // EUR -> USD final P lay
+        const usdBeforeLay = (eur * 2) / rate;
+        const usdResultRaw = usdBeforeLay / (layOdds - 1);
+        const usdResult = ceil2(usdResultRaw);
+
+        usdInput.value = usdResult.toFixed(2);
+        setPlayHighlight('usd');
+        updatePlayWin(eur, usdResult, rate);
+      } catch (e) {
+        usdInput.value = '';
+        document.getElementById('playWinOutput').value = '';
+      }
+    }
+
+    async function calculatePlayFromUsd() {
+      const eurInput = document.getElementById('playEurInput');
+      const usdInput = document.getElementById('playUsdInput');
+
+      const usd = parseAmount(usdInput.value);
+      const layOdds = parseLayOdds();
+      updatePlayConvertedLay();
+
+      if (usd === null || layOdds === null) {
+        eurInput.value = '';
+        document.getElementById('playWinOutput').value = '';
+        return;
+      }
+
+      try {
+        const rate = await getUsdEurRate();
+
+        // Inversa exacta de la fórmula P lay:
+        // USD × (cuota lay - 1) × cambio / 2 = EUR
+        const eurResult = (usd * (layOdds - 1) * rate) / 2;
+
+        eurInput.value = eurResult.toFixed(2);
+        setPlayHighlight('eur');
+        updatePlayWin(eurResult, usd, rate);
+      } catch (e) {
+        eurInput.value = '';
+        document.getElementById('playWinOutput').value = '';
+      }
+    }
+
+    function recalculatePlay() {
+      clearTimeout(playState.timer);
+      playState.timer = setTimeout(() => {
+        if (playState.activeSource === 'eur') calculatePlayFromEur();
+        else if (playState.activeSource === 'usd') calculatePlayFromUsd();
+        else updatePlayConvertedLay();
+      }, 150);
+    }
+
+    document.getElementById('playEurInput').addEventListener('input', () => {
+      playState.activeSource = 'eur';
+      setPlayHighlight(document.getElementById('playEurInput').value.trim() ? 'usd' : null);
+      recalculatePlay();
+    });
+
+    document.getElementById('playUsdInput').addEventListener('input', () => {
+      playState.activeSource = 'usd';
+      setPlayHighlight(document.getElementById('playUsdInput').value.trim() ? 'eur' : null);
+      recalculatePlay();
+    });
+
+    document.getElementById('playBackInput').addEventListener('input', recalculatePlay);
+    document.getElementById('playOddsInput').addEventListener('input', recalculatePlay);
+
+    const playLoseState = { activeSource: null, timer: null };
+
+    function parsePlayLoseDecimal(id) {
+      const raw = document.getElementById(id).value.trim().replace(',', '.');
+      const value = Number(raw);
+      return Number.isFinite(value) ? value : null;
+    }
+
+    function parsePlayLoseLayOdds() {
+      const odds = parsePlayLoseDecimal('playloseOddsInput');
+      return odds !== null && odds > 1 ? odds : null;
+    }
+
+    function parsePlayLoseBackOdds() {
+      const odds = parsePlayLoseDecimal('playloseBackInput');
+      return odds !== null && odds > 1 ? odds : null;
+    }
+
+    function setPlayLoseHighlight(target) {
+      const eurInput = document.getElementById('playloseEurInput');
+      const usdInput = document.getElementById('playloseUsdInput');
+      eurInput.classList.remove('result-highlight');
+      usdInput.classList.remove('result-highlight');
+      if (target === 'eur') eurInput.classList.add('result-highlight');
+      if (target === 'usd') usdInput.classList.add('result-highlight');
+    }
+
+    function updatePlayLoseConvertedLay() {
+      const converted = document.getElementById('playloseConvertedOdds');
+      const layOdds = parsePlayLoseLayOdds();
+      if (layOdds === null) converted.value = '';
+      else converted.value = (layOdds / (layOdds - 1)).toFixed(4).replace('.', ',');
+    }
+
+    function updatePlayLoseWin(eur, usd, rate) {
+      const out = document.getElementById('playloseWinOutput');
+      const layOdds = parsePlayLoseLayOdds();
+
+      if (eur === null || usd === null || layOdds === null) {
+        out.value = '';
+        return;
+      }
+
+      // Fórmula indicada:
+      // (USD × (cuota lay - 1)) convertido a EUR - (EUR × 2)
+      const layWinUsd = usd * (layOdds - 1);
+      const layWinEur = layWinUsd * rate;
+      const winEur = layWinEur - (eur * 2);
+
+      out.value = winEur.toFixed(2);
+    }
+
+    async function calculatePlayLoseFromEur() {
+      const eurInput = document.getElementById('playloseEurInput');
+      const usdInput = document.getElementById('playloseUsdInput');
+
+      const eur = parseAmount(eurInput.value);
+      const backOdds = parsePlayLoseBackOdds();
+      updatePlayLoseConvertedLay();
+
+      if (eur === null || backOdds === null) {
+        usdInput.value = '';
+        document.getElementById('playloseWinOutput').value = '';
+        return;
+      }
+
+      try {
+        const rate = await getUsdEurRate();
+        const fee = parseFee();
+
+        // 1) EUR × 2 × (BACK - 1) = ganancia bruta en EUR
+        const backProfitEur = eur * 2 * (backOdds - 1);
+
+        // 2) Pasar esa cantidad a USD.
+        const targetUsdAfterFee = backProfitEur / rate;
+
+        // 3) Hallar cuánto hay que introducir en P para que,
+        //    después de aplicar la fee, el resultado sea ese objetivo.
+        const usdBeforeFeeRaw = targetUsdAfterFee / fee;
+        const usdBeforeFee = ceil2(usdBeforeFeeRaw);
+
+        usdInput.value = usdBeforeFee.toFixed(2);
+        setPlayLoseHighlight('usd');
+        updatePlayLoseWin(eur, usdBeforeFee, rate);
+      } catch (e) {
+        usdInput.value = '';
+        document.getElementById('playloseWinOutput').value = '';
+      }
+    }
+
+    async function calculatePlayLoseFromUsd() {
+      const eurInput = document.getElementById('playloseEurInput');
+      const usdInput = document.getElementById('playloseUsdInput');
+
+      const usd = parseAmount(usdInput.value);
+      const backOdds = parsePlayLoseBackOdds();
+      updatePlayLoseConvertedLay();
+
+      if (usd === null || backOdds === null) {
+        eurInput.value = '';
+        document.getElementById('playloseWinOutput').value = '';
+        return;
+      }
+
+      try {
+        const rate = await getUsdEurRate();
+        const fee = parseFee();
+
+        // Inversa exacta:
+        // USD × fee × cambio = EUR × 2 × (BACK - 1)
+        const eurResult = (usd * fee * rate) / (2 * (backOdds - 1));
+
+        eurInput.value = eurResult.toFixed(2);
+        setPlayLoseHighlight('eur');
+        updatePlayLoseWin(eurResult, usd, rate);
+      } catch (e) {
+        eurInput.value = '';
+        document.getElementById('playloseWinOutput').value = '';
+      }
+    }
+
+    function recalculatePlayLose() {
+      clearTimeout(playLoseState.timer);
+      playLoseState.timer = setTimeout(() => {
+        if (playLoseState.activeSource === 'eur') calculatePlayLoseFromEur();
+        else if (playLoseState.activeSource === 'usd') calculatePlayLoseFromUsd();
+        else updatePlayLoseConvertedLay();
+      }, 150);
+    }
+
+    document.getElementById('playloseEurInput').addEventListener('input', () => {
+      playLoseState.activeSource = 'eur';
+      setPlayLoseHighlight(document.getElementById('playloseEurInput').value.trim() ? 'usd' : null);
+      recalculatePlayLose();
+    });
+
+    document.getElementById('playloseUsdInput').addEventListener('input', () => {
+      playLoseState.activeSource = 'usd';
+      setPlayLoseHighlight(document.getElementById('playloseUsdInput').value.trim() ? 'eur' : null);
+      recalculatePlayLose();
+    });
+
+    document.getElementById('playloseBackInput').addEventListener('input', recalculatePlayLose);
+    document.getElementById('playloseOddsInput').addEventListener('input', recalculatePlayLose);
+
+
+
+    // Resúmenes K lay / P lay: win, lose y medium en una sola pestaña.
+    const laySummaryState = {
+      k: { activeSource: null, timer: null },
+      p: { activeSource: null, timer: null }
+    };
+
+    function laySummaryIds(mode) {
+      const p = mode === 'k' ? 'klaysum' : 'playsum';
+      return {
+        eur: document.getElementById(p + 'EurInput'), usd: document.getElementById(p + 'UsdInput'),
+        back: document.getElementById(p + 'BackInput'), market: document.getElementById(p + 'MarketOddsInput'), lay: document.getElementById(p + 'OddsInput'),
+        winAmount: document.getElementById(p + 'WinAmount'), winValue: document.getElementById(p + 'WinValue'),
+        loseAmount: document.getElementById(p + 'LoseAmount'), loseValue: document.getElementById(p + 'LoseValue'),
+        mediumAmount: document.getElementById(p + 'MediumAmount'), mediumValue: document.getElementById(p + 'MediumValue'),
+        winLabel: document.getElementById(p + 'WinAmountLabel'), loseLabel: document.getElementById(p + 'LoseAmountLabel'),
+        mediumLabel: document.getElementById(p + 'MediumAmountLabel')
+      };
+    }
+
+    function parseLaySummaryValue(el) {
+      const v = Number(el.value.trim().replace(',', '.'));
+      return Number.isFinite(v) ? v : null;
+    }
+
+    function clearLaySummary(mode) {
+      const x = laySummaryIds(mode);
+      [x.winAmount,x.winValue,x.loseAmount,x.loseValue,x.mediumAmount,x.mediumValue].forEach(el => el.value = '');
+      ['Win','Lose','Medium'].forEach(kind => {
+        const btn = document.getElementById((mode === 'k' ? 'klaysum' : 'playsum') + kind + 'CopyBtn');
+        btn.disabled = true; btn.classList.remove('copied'); btn.textContent = '⧉';
+      });
+    }
+
+    function setLaySummaryStyles(mode, source) {
+      const x = laySummaryIds(mode);
+      [x.eur,x.back].forEach(el => el.classList.remove('k-source-eur-active'));
+      [x.usd,x.market].forEach(el => el.classList.remove('k-source-usd-active'));
+      x.lay.classList.remove('k-source-usd-active');
+      [x.winAmount,x.loseAmount,x.mediumAmount].forEach(el => el.classList.remove('k-result-usd','k-result-eur'));
+      if (source === 'eur') {
+        [x.eur,x.back].forEach(el => el.classList.add('k-source-eur-active'));
+        [x.winAmount,x.loseAmount,x.mediumAmount].forEach(el => el.classList.add('k-result-usd'));
+      } else if (source === 'usd') {
+        [x.usd,x.market].forEach(el => el.classList.add('k-source-usd-active'));
+        [x.winAmount,x.loseAmount,x.mediumAmount].forEach(el => el.classList.add('k-result-eur'));
+      }
+    }
+
+    function setLaySummaryLabels(mode, source) {
+      const x = laySummaryIds(mode);
+      const name = mode === 'k' ? 'K lay' : 'P lay';
+      const suffix = source === 'eur' ? (mode === 'k' ? ' (KALSHI)' : ' (POLY)') : ' (BF)';
+      x.winLabel.textContent = name + ' win' + suffix;
+      x.loseLabel.textContent = name + ' lose' + suffix;
+      x.mediumLabel.textContent = name + ' medium' + suffix;
+    }
+
+    function enableLaySummaryCopies(mode) {
+      const p = mode === 'k' ? 'klaysum' : 'playsum';
+      ['Win','Lose','Medium'].forEach(kind => {
+        const amount = document.getElementById(p + kind + 'Amount');
+        const btn = document.getElementById(p + kind + 'CopyBtn');
+        btn.disabled = !amount.value.trim();
+      });
+    }
+
+    function updateLaySummaryConvertedOdds(mode) {
+      const x = laySummaryIds(mode);
+      const market = parseLaySummaryValue(x.market);
+      if (market === null || market <= 1) {
+        x.lay.value = '';
+        return null;
+      }
+      const lay = market / (market - 1);
+      x.lay.value = lay.toFixed(4).replace('.', ',');
+      return lay;
+    }
+
+    async function calculateLaySummary(mode) {
+      const x = laySummaryIds(mode);
+      const source = laySummaryState[mode].activeSource;
+      const back = parseLaySummaryValue(x.back);
+
+      // KALSHI/POLY es solo la cuota BACK de origen.
+      // Se convierte primero a LAY equivalente y desde aquí TODOS los cálculos
+      // usan exclusivamente convertedLay, nunca la cuota KALSHI/POLY original.
+      const marketOdds = parseLaySummaryValue(x.market);
+      let convertedLay = null;
+      if (marketOdds !== null && marketOdds > 1) {
+        convertedLay = marketOdds / (marketOdds - 1);
+        x.lay.value = convertedLay.toFixed(4).replace('.', ',');
+      } else {
+        x.lay.value = '';
+      }
+
+      if (!source || convertedLay === null || convertedLay <= 1) {
+        if (source === 'usd') x.eur.value = '';
+        if (source === 'eur') x.usd.value = '';
+        clearLaySummary(mode);
+        return;
+      }
+
+      try {
+        const rate = await getUsdEurRate();
+        const fee = mode === 'p' ? parseFee() : 1;
+
+        // FORMULA ANTIGUA: la cuota KALSHI/POLY (antes "Cuota lay")
+        // es la que entra en las formulas. El LAY mostrado es solo la conversion
+        // cuota / (cuota - 1), igual que en el HTML antiguo.
+        const marketMinusOne = marketOdds - 1;
+
+        // Conversion principal antigua entre USD y EUR.
+        if (source === 'usd') {
+          const usdSource = parseAmount(x.usd.value);
+          if (usdSource === null) { x.eur.value = ''; clearLaySummary(mode); return; }
+          x.eur.value = ((usdSource * marketMinusOne * rate) / 2).toFixed(2);
+        } else {
+          const eurSource = parseAmount(x.eur.value);
+          if (eurSource === null) { x.usd.value = ''; clearLaySummary(mode); return; }
+          x.usd.value = ceil2(((eurSource * 2) / rate) / marketMinusOne).toFixed(2);
+        }
+
+        // Para win / lose / medium necesitamos ademas el BACK de BF.
+        if (back === null || back <= 1) { clearLaySummary(mode); return; }
+
+        const denomMedium = rate * (fee + marketMinusOne);
+        setLaySummaryLabels(mode, source);
+
+        if (source === 'eur') {
+          const eur = parseAmount(x.eur.value);
+          if (eur === null) { clearLaySummary(mode); return; }
+
+          const winUsdRaw = ((eur * 2) / rate) / marketMinusOne;
+          const winUsd = ceil2(winUsdRaw);
+          const winProfit = (eur * 2 * (back - 1) * 0.975) - (winUsd * fee * rate);
+
+          const loseUsdRaw = (eur * 2 * (back - 1)) / (rate * fee);
+          const loseUsd = ceil2(loseUsdRaw);
+          const loseProfit = (loseUsd * marketMinusOne * rate) - (eur * 2);
+
+          const mediumUsdRaw = (eur * ((1.95 * (back - 1)) + 2)) / denomMedium;
+          const mediumUsd = ceil2(mediumUsdRaw);
+          const mediumProfit = (eur * 2 * (back - 1) * 0.975) - (mediumUsdRaw * fee * rate);
+
+          x.winAmount.value = winUsd.toFixed(2); x.winValue.value = winProfit.toFixed(2);
+          x.loseAmount.value = loseUsd.toFixed(2); x.loseValue.value = loseProfit.toFixed(2);
+          x.mediumAmount.value = mediumUsd.toFixed(2); x.mediumValue.value = mediumProfit.toFixed(2);
+        } else {
+          const usd = parseAmount(x.usd.value);
+          if (usd === null) { clearLaySummary(mode); return; }
+
+          let winEurRaw, winEur, winProfit, loseEurRaw, loseEur, loseProfit;
+
+          if (mode === 'k') {
+            // K LAY exacto pedido:
+            // 1) beneficio KALSHI = USD × (KALSHI - 1)
+            // 2) convertir ese beneficio a EUR
+            // 3) dividir entre 2
+            // 4) redondear SIEMPRE hacia abajo a 2 decimales
+            const kalshiProfitUsd = usd * marketMinusOne;
+            const kalshiProfitEur = kalshiProfitUsd * rate;
+            const halfProfitEurRaw = kalshiProfitEur / 2;
+
+            winEurRaw = halfProfitEurRaw;
+            winEur = floor2(winEurRaw);
+
+            // K lay lose: al resultado anterior sin redondear, dividirlo entre (BACK - 1)
+            // y volver a redondear siempre hacia abajo a 2 decimales.
+            loseEurRaw = halfProfitEurRaw / (back - 1);
+            loseEur = floor2(loseEurRaw);
+
+            // Los WIN monetarios se calculan con los importes realmente mostrados/apostados.
+            winProfit = (winEur * 2 * (back - 1) * 0.975) - (usd * rate);
+            loseProfit = (usd * marketMinusOne * rate) - (loseEur * 2);
+          } else {
+            // P lay conserva su fórmula actual.
+            winEurRaw = (usd * marketMinusOne * rate) / 2;
+            winEur = ceil2(winEurRaw);
+            winProfit = (winEur * 2 * (back - 1) * 0.975) - (usd * fee * rate);
+
+            loseEurRaw = (usd * fee * rate) / (2 * (back - 1));
+            loseEur = ceil2(loseEurRaw);
+            loseProfit = (usd * marketMinusOne * rate) - (loseEur * 2);
+          }
+
+          // Medium se mantiene EXACTAMENTE como estaba.
+          const mediumEurRaw = (usd * denomMedium) / ((1.95 * (back - 1)) + 2);
+          const mediumEur = ceil2(mediumEurRaw);
+          const mediumProfit = (mediumEurRaw * 2 * (back - 1) * 0.975) - (usd * fee * rate);
+
+          x.winAmount.value = winEur.toFixed(2); x.winValue.value = winProfit.toFixed(2);
+          x.loseAmount.value = loseEur.toFixed(2); x.loseValue.value = loseProfit.toFixed(2);
+          x.mediumAmount.value = mediumEur.toFixed(2); x.mediumValue.value = mediumProfit.toFixed(2);
+        }
+        enableLaySummaryCopies(mode);
+      } catch (e) { clearLaySummary(mode); }
+    }
+
+    function recalcLaySummary(mode) {
+      clearTimeout(laySummaryState[mode].timer);
+      laySummaryState[mode].timer = setTimeout(() => calculateLaySummary(mode), 120);
+    }
+
+    ['k','p'].forEach(mode => {
+      const x = laySummaryIds(mode);
+      x.eur.addEventListener('input', () => {
+        laySummaryState[mode].activeSource = 'eur';
+        const has = x.eur.value.trim();
+        if (!has) x.usd.value = '';
+        setLaySummaryStyles(mode, has ? 'eur' : null); recalcLaySummary(mode);
+      });
+      x.usd.addEventListener('input', () => {
+        laySummaryState[mode].activeSource = 'usd';
+        const has = x.usd.value.trim();
+        if (!has) x.eur.value = '';
+        setLaySummaryStyles(mode, has ? 'usd' : null); recalcLaySummary(mode);
+      });
+      x.back.addEventListener('input', () => recalcLaySummary(mode));
+      x.market.addEventListener('input', () => recalcLaySummary(mode));
+      const p = mode === 'k' ? 'klaysum' : 'playsum';
+      [['Win','winAmount'],['Lose','loseAmount'],['Medium','mediumAmount']].forEach(([kind,key]) => {
+        document.getElementById(p + kind + 'CopyBtn').addEventListener('click', () => copyKSummaryResult(p + kind + 'Amount', p + kind + 'CopyBtn'));
+      });
+    });
+
+    function syncPlayFeeMirror() {
+      const el = document.getElementById('playFeeMirror');
+      if (el) el.textContent = document.getElementById('pFeeInput').value;
+    }
+    syncPlayFeeMirror();
+    document.getElementById('pFeeInput').addEventListener('input', () => {
+      syncPlayFeeMirror();
+      if (laySummaryState.p.activeSource) recalcLaySummary('p');
+    });
 
     document.querySelectorAll('.tab').forEach(btn => {
       btn.addEventListener('click', () => {
@@ -272,11 +2556,35 @@
     async function refreshRateAndRecalculate() {
       try {
         await refreshUsdEurRate(true);
+        await calculateKSummary();
+        await calculatePSummary();
+        if (laySummaryState.k.activeSource) await calculateLaySummary('k');
+        if (laySummaryState.p.activeSource) await calculateLaySummary('p');
+        if (kWinState.activeSource === 'usd' && document.getElementById('kwinUsdInput').value.trim()) await calculateKWinFromUsd();
+        else if (kWinState.activeSource === 'eur' && document.getElementById('kwinEurInput').value.trim()) await calculateKWinFromEur();
         for (const mode of ['k','p']) {
           const el = ids(mode);
           if (state[mode].activeSource === 'usd' && el.usdInput.value.trim()) await calculateFromUsd(mode);
           else if (state[mode].activeSource === 'eur' && el.eurInput.value.trim()) await calculateFromEur(mode);
         }
+
+        if (kLoseState.activeSource === 'usd' && document.getElementById('kloseUsdInput').value.trim()) await calculateKLoseFromUsd();
+        else if (kLoseState.activeSource === 'eur' && document.getElementById('kloseEurInput').value.trim()) await calculateKLoseFromEur();
+
+        if (kMediumState.activeSource === 'usd' && document.getElementById('kmediumUsdInput').value.trim()) await calculateKMediumFromUsd();
+        else if (kMediumState.activeSource === 'eur' && document.getElementById('kmediumEurInput').value.trim()) await calculateKMediumFromEur();
+
+        if (kLayState.activeSource === 'eur' && document.getElementById('klayEurInput').value.trim()) await calculateKLayFromEur();
+        else if (kLayState.activeSource === 'usd' && document.getElementById('klayUsdInput').value.trim()) await calculateKLayFromUsd();
+
+        if (kLayLoseState.activeSource === 'eur' && document.getElementById('klayloseEurInput').value.trim()) await calculateKLayLoseFromEur();
+        else if (kLayLoseState.activeSource === 'usd' && document.getElementById('klayloseUsdInput').value.trim()) await calculateKLayLoseFromUsd();
+
+        if (playState.activeSource === 'eur' && document.getElementById('playEurInput').value.trim()) await calculatePlayFromEur();
+        else if (playState.activeSource === 'usd' && document.getElementById('playUsdInput').value.trim()) await calculatePlayFromUsd();
+
+        if (playLoseState.activeSource === 'eur' && document.getElementById('playloseEurInput').value.trim()) await calculatePlayLoseFromEur();
+        else if (playLoseState.activeSource === 'usd' && document.getElementById('playloseUsdInput').value.trim()) await calculatePlayLoseFromUsd();
       } catch (e) {}
     }
 

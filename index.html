@@ -51,6 +51,14 @@
     .k-summary-input-pair { display: grid; grid-template-columns: minmax(0, 1fr) 118px; gap: 10px; align-items: end; }
     .lay-market-row { display: grid; grid-template-columns: minmax(0, 1fr) 102px 102px; gap: 10px; align-items: end; }
     .lay-market-row .play-compact-input { font-size: 20px; padding: 0 8px; }
+    .summary-amount-row { gap: 6px; }
+    .summary-amount-row .amount-input { width: 0; }
+    .summary-amount-row .copy-square { width: 36px; flex-basis: 36px; font-size: 18px; }
+    @media (max-width: 440px) {
+      .lay-market-row { grid-template-columns: minmax(0, 1fr) repeat(2, clamp(49px, 17vw, 76px)); }
+      .lay-market-row .amount-input,
+      .lay-market-row .play-compact-input { font-size: clamp(15px, 5vw, 20px); padding: 0 5px; }
+    }
     .lay-auto { background: #fff9bf; border-color: #f4c430; font-weight: 800; }
     .k-summary-card { border-radius: 16px; padding: 14px; margin-top: 12px; }
     .k-summary-green { background: #e9f8e9; border: 2px solid #9bd59b; }
@@ -109,11 +117,14 @@
           <div class="k-summary-input-pair">
             <div>
               <label for="ksumUsdInput">Dólares ($)</label>
-              <input id="ksumUsdInput" class="amount-input" aria-label="Dólares resumen K" inputmode="decimal" autocomplete="off" placeholder="10,00" />
+              <div class="input-row summary-amount-row">
+                <input id="ksumUsdInput" class="amount-input" aria-label="Dólares resumen K" inputmode="decimal" autocomplete="off" placeholder="10,00" />
+                <button id="ksumUsdInputCopyBtn" class="copy-square" type="button" aria-label="Copiar dólares" disabled>⧉</button>
+              </div>
             </div>
             <div>
               <label class="compact-label-center" for="ksumBackInput">BACK</label>
-              <input id="ksumBackInput" class="play-compact-input play-manual-green" aria-label="BACK resumen K" inputmode="decimal" autocomplete="off" placeholder="11,00" />
+              <input id="ksumBackInput" class="play-compact-input play-manual-green" aria-label="BACK resumen K" inputmode="decimal" autocomplete="off" value="9" />
             </div>
           </div>
         </div>
@@ -122,11 +133,14 @@
           <div class="k-summary-input-pair">
             <div>
               <label for="ksumEurInput">Euros (€)</label>
-              <input id="ksumEurInput" class="amount-input" aria-label="Euros resumen K" inputmode="decimal" autocomplete="off" placeholder="10,00" />
+              <div class="input-row summary-amount-row">
+                <input id="ksumEurInput" class="amount-input" aria-label="Euros resumen K" inputmode="decimal" autocomplete="off" placeholder="10,00" />
+                <button id="ksumEurInputCopyBtn" class="copy-square" type="button" aria-label="Copiar euros" disabled>⧉</button>
+              </div>
             </div>
             <div>
               <label class="compact-label-center" for="ksumLayInput">LAY</label>
-              <input id="ksumLayInput" class="play-compact-input play-manual-blue" aria-label="LAY resumen K" inputmode="decimal" autocomplete="off" placeholder="8,80" />
+              <input id="ksumLayInput" class="play-compact-input play-manual-blue" aria-label="LAY resumen K" inputmode="decimal" autocomplete="off" value="8" />
             </div>
           </div>
         </div>
@@ -248,11 +262,14 @@
           <div class="k-summary-input-pair">
             <div>
               <label for="psumUsdInput">Dólares ($)</label>
-              <input id="psumUsdInput" class="amount-input" aria-label="Dólares resumen P" inputmode="decimal" autocomplete="off" placeholder="10,00" />
+              <div class="input-row summary-amount-row">
+                <input id="psumUsdInput" class="amount-input" aria-label="Dólares resumen P" inputmode="decimal" autocomplete="off" placeholder="10,00" />
+                <button id="psumUsdInputCopyBtn" class="copy-square" type="button" aria-label="Copiar dólares" disabled>⧉</button>
+              </div>
             </div>
             <div>
               <label class="compact-label-center" for="psumBackInput">BACK</label>
-              <input id="psumBackInput" class="play-compact-input play-manual-green" aria-label="BACK resumen P" inputmode="decimal" autocomplete="off" placeholder="11,00" />
+              <input id="psumBackInput" class="play-compact-input play-manual-green" aria-label="BACK resumen P" inputmode="decimal" autocomplete="off" value="9" />
             </div>
           </div>
         </div>
@@ -261,11 +278,14 @@
           <div class="k-summary-input-pair">
             <div>
               <label for="psumEurInput">Euros (€)</label>
-              <input id="psumEurInput" class="amount-input" aria-label="Euros resumen P" inputmode="decimal" autocomplete="off" placeholder="10,00" />
+              <div class="input-row summary-amount-row">
+                <input id="psumEurInput" class="amount-input" aria-label="Euros resumen P" inputmode="decimal" autocomplete="off" placeholder="10,00" />
+                <button id="psumEurInputCopyBtn" class="copy-square" type="button" aria-label="Copiar euros" disabled>⧉</button>
+              </div>
             </div>
             <div>
               <label class="compact-label-center" for="psumLayInput">LAY</label>
-              <input id="psumLayInput" class="play-compact-input play-manual-blue" aria-label="LAY resumen P" inputmode="decimal" autocomplete="off" placeholder="8,80" />
+              <input id="psumLayInput" class="play-compact-input play-manual-blue" aria-label="LAY resumen P" inputmode="decimal" autocomplete="off" value="8" />
             </div>
           </div>
         </div>
@@ -426,7 +446,10 @@
           <div class="lay-market-row">
             <div>
               <label for="klaysumUsdInput">Dólares ($)</label>
-              <input id="klaysumUsdInput" class="amount-input" aria-label="Dólares resumen K lay" inputmode="decimal" autocomplete="off" placeholder="88,95" />
+              <div class="input-row summary-amount-row">
+                <input id="klaysumUsdInput" class="amount-input" aria-label="Dólares resumen K lay" inputmode="decimal" autocomplete="off" placeholder="88,95" />
+                <button id="klaysumUsdInputCopyBtn" class="copy-square" type="button" aria-label="Copiar dólares" disabled>⧉</button>
+              </div>
             </div>
             <div>
               <label class="compact-label-center" for="klaysumMarketOddsInput">KALSHI</label>
@@ -443,7 +466,10 @@
           <div class="k-summary-input-pair">
             <div>
               <label for="klaysumEurInput">Euros (€)</label>
-              <input id="klaysumEurInput" class="amount-input" aria-label="Euros resumen K lay" inputmode="decimal" autocomplete="off" placeholder="144,84" />
+              <div class="input-row summary-amount-row">
+                <input id="klaysumEurInput" class="amount-input" aria-label="Euros resumen K lay" inputmode="decimal" autocomplete="off" placeholder="144,84" />
+                <button id="klaysumEurInputCopyBtn" class="copy-square" type="button" aria-label="Copiar euros" disabled>⧉</button>
+              </div>
             </div>
             <div>
               <label class="compact-label-center" for="klaysumBackInput">BACK</label>
@@ -530,7 +556,10 @@
           <div class="lay-market-row">
             <div>
               <label for="playsumUsdInput">Dólares ($)</label>
-              <input id="playsumUsdInput" class="amount-input" aria-label="Dólares resumen P lay" inputmode="decimal" autocomplete="off" placeholder="88,95" />
+              <div class="input-row summary-amount-row">
+                <input id="playsumUsdInput" class="amount-input" aria-label="Dólares resumen P lay" inputmode="decimal" autocomplete="off" placeholder="88,95" />
+                <button id="playsumUsdInputCopyBtn" class="copy-square" type="button" aria-label="Copiar dólares" disabled>⧉</button>
+              </div>
             </div>
             <div>
               <label class="compact-label-center" for="playsumMarketOddsInput">POLY</label>
@@ -547,7 +576,10 @@
           <div class="k-summary-input-pair">
             <div>
               <label for="playsumEurInput">Euros (€)</label>
-              <input id="playsumEurInput" class="amount-input" aria-label="Euros resumen P lay" inputmode="decimal" autocomplete="off" placeholder="144,84" />
+              <div class="input-row summary-amount-row">
+                <input id="playsumEurInput" class="amount-input" aria-label="Euros resumen P lay" inputmode="decimal" autocomplete="off" placeholder="144,84" />
+                <button id="playsumEurInputCopyBtn" class="copy-square" type="button" aria-label="Copiar euros" disabled>⧉</button>
+              </div>
             </div>
             <div>
               <label class="compact-label-center" for="playsumBackInput">BACK</label>
@@ -830,7 +862,7 @@
     async function copyKSummaryResult(inputId, btnId) {
       const input = document.getElementById(inputId);
       const btn = document.getElementById(btnId);
-      const value = input.value.trim();
+      const value = input.value.trim().replace(',', '.');
       if (!value || btn.disabled) return;
 
       try {
@@ -855,6 +887,13 @@
           btn.textContent = '⧉';
         }, 1200);
       } catch (e) {}
+    }
+
+    function updateSummaryAmountCopy(input, available = true) {
+      const button = document.getElementById(input.id + 'CopyBtn');
+      button.disabled = !available || parseAmount(input.value) === null;
+      button.classList.remove('copied');
+      button.textContent = '⧉';
     }
 
     function setKSummaryResultLabels(source) {
@@ -1317,7 +1356,7 @@
     async function copyKWinValue(target) {
       const input = document.getElementById(target === 'usd' ? 'kwinUsdInput' : 'kwinEurInput');
       const btn = document.getElementById(target === 'usd' ? 'kwinCopyUsdBtn' : 'kwinCopyEurBtn');
-      const value = input.value.trim();
+      const value = input.value.trim().replace(',', '.');
 
       if (!value || btn.disabled) return;
 
@@ -1384,7 +1423,7 @@
       const el = ids(mode);
       const input = target === 'usd' ? el.usdInput : el.eurInput;
       const btn = target === 'usd' ? el.usdBtn : el.eurBtn;
-      const value = input.value.trim();
+      const value = input.value.trim().replace(',', '.');
       if (!value || btn.disabled) return;
       try {
         if (navigator.clipboard && window.isSecureContext) {
@@ -1697,7 +1736,7 @@
     async function copyKMediumValue(target) {
       const input = document.getElementById(target === 'usd' ? 'kmediumUsdInput' : 'kmediumEurInput');
       const btn = document.getElementById(target === 'usd' ? 'kmediumCopyUsdBtn' : 'kmediumCopyEurBtn');
-      const value = input.value.trim();
+      const value = input.value.trim().replace(',', '.');
 
       if (!value || btn.disabled) return;
 
@@ -2311,8 +2350,8 @@
 
     // Resúmenes K lay / P lay: win, lose y medium en una sola pestaña.
     const laySummaryState = {
-      k: { activeSource: null, timer: null },
-      p: { activeSource: null, timer: null }
+      k: { activeSource: null, timer: null, revision: 0 },
+      p: { activeSource: null, timer: null, revision: 0 }
     };
 
     function laySummaryIds(mode) {
@@ -2389,7 +2428,9 @@
 
     async function calculateLaySummary(mode) {
       const x = laySummaryIds(mode);
-      const source = laySummaryState[mode].activeSource;
+      const summary = laySummaryState[mode];
+      const { activeSource: source, revision } = summary;
+      const target = source === 'usd' ? x.eur : x.usd;
       const back = parseLaySummaryValue(x.back);
 
       // KALSHI/POLY es solo la cuota BACK de origen.
@@ -2405,14 +2446,17 @@
       }
 
       if (!source || convertedLay === null || convertedLay <= 1) {
-        if (source === 'usd') x.eur.value = '';
-        if (source === 'eur') x.usd.value = '';
+        if (source) {
+          target.value = '';
+          updateSummaryAmountCopy(target);
+        }
         clearLaySummary(mode);
         return;
       }
 
       try {
         const rate = await getUsdEurRate();
+        if (revision !== summary.revision) return;
         const fee = mode === 'p' ? parseFee() : 1;
 
         // FORMULA ANTIGUA: la cuota KALSHI/POLY (antes "Cuota lay")
@@ -2421,15 +2465,19 @@
         const marketMinusOne = marketOdds - 1;
 
         // Conversion principal antigua entre USD y EUR.
-        if (source === 'usd') {
-          const usdSource = parseAmount(x.usd.value);
-          if (usdSource === null) { x.eur.value = ''; clearLaySummary(mode); return; }
-          x.eur.value = ((usdSource * marketMinusOne * rate) / 2).toFixed(2);
-        } else {
-          const eurSource = parseAmount(x.eur.value);
-          if (eurSource === null) { x.usd.value = ''; clearLaySummary(mode); return; }
-          x.usd.value = ceil2(((eurSource * 2) / rate) / marketMinusOne).toFixed(2);
+        const amount = parseAmount((source === 'usd' ? x.usd : x.eur).value);
+        if (amount === null) {
+          target.value = '';
+          updateSummaryAmountCopy(target);
+          clearLaySummary(mode);
+          return;
         }
+        if (source === 'usd') {
+          x.eur.value = ((amount * marketMinusOne * rate) / 2).toFixed(2);
+        } else {
+          x.usd.value = ceil2(((amount * 2) / rate) / marketMinusOne).toFixed(2);
+        }
+        updateSummaryAmountCopy(target);
 
         // Para win / lose / medium necesitamos ademas el BACK de BF.
         if (back === null || back <= 1) { clearLaySummary(mode); return; }
@@ -2475,10 +2523,10 @@
             winEurRaw = halfProfitEurRaw;
             winEur = floor2(winEurRaw);
 
-            // K lay lose: al resultado anterior sin redondear, dividirlo entre (BACK - 1)
-            // y volver a redondear siempre hacia abajo a 2 decimales.
-            loseEurRaw = halfProfitEurRaw / (back - 1);
-            loseEur = floor2(loseEurRaw);
+            // K lay lose: recuperar USD convertidos a EUR, ajustando comision y mitad de apuesta.
+            // Redondear el importe a 2 decimales.
+            loseEurRaw = (usd * rate) / (back - 1) / 0.975 / 2;
+            loseEur = Number(loseEurRaw.toFixed(2));
 
             // Los WIN monetarios se calculan con los importes realmente mostrados/apostados.
             winProfit = (winEur * 2 * (back - 1) * 0.975) - (usd * rate);
@@ -2504,12 +2552,20 @@
           x.mediumAmount.value = mediumEur.toFixed(2); x.mediumValue.value = mediumProfit.toFixed(2);
         }
         enableLaySummaryCopies(mode);
-      } catch (e) { clearLaySummary(mode); }
+      } catch (e) {
+        if (revision === summary.revision) clearLaySummary(mode);
+      }
     }
 
     function recalcLaySummary(mode) {
-      clearTimeout(laySummaryState[mode].timer);
-      laySummaryState[mode].timer = setTimeout(() => calculateLaySummary(mode), 120);
+      const summary = laySummaryState[mode];
+      summary.revision++;
+      if (summary.activeSource) {
+        const x = laySummaryIds(mode);
+        updateSummaryAmountCopy(summary.activeSource === 'usd' ? x.eur : x.usd, false);
+      }
+      clearTimeout(summary.timer);
+      summary.timer = setTimeout(() => calculateLaySummary(mode), 120);
     }
 
     ['k','p'].forEach(mode => {
@@ -2533,6 +2589,19 @@
         document.getElementById(p + kind + 'CopyBtn').addEventListener('click', () => copyKSummaryResult(p + kind + 'Amount', p + kind + 'CopyBtn'));
       });
     });
+
+    for (const prefix of ['ksum', 'psum', 'klaysum', 'playsum']) {
+      const usd = document.getElementById(prefix + 'UsdInput');
+      const eur = document.getElementById(prefix + 'EurInput');
+      for (const [input, opposite] of [[usd, eur], [eur, usd]]) {
+        const button = document.getElementById(input.id + 'CopyBtn');
+        input.addEventListener('input', () => {
+          updateSummaryAmountCopy(input);
+          updateSummaryAmountCopy(opposite, false);
+        });
+        button.addEventListener('click', () => copyKSummaryResult(input.id, button.id));
+      }
+    }
 
     function syncPlayFeeMirror() {
       const el = document.getElementById('playFeeMirror');

@@ -81,32 +81,6 @@
       .k-summary-grid > :last-child { grid-column: 1 / -1; }
     }
 
-    @media (pointer: coarse) {
-      .tabs, .panel { width: 100%; }
-      .tabs { grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 8px; }
-      .tab { border-radius: 14px; padding: 13px 4px; font-size: clamp(13px, 4vw, 16px); }
-      .card { border-radius: 22px; padding: 22px; margin-top: 18px; }
-      .field + .field { margin-top: 18px; }
-      label { margin-bottom: 9px; font-size: 15px; }
-      .input-row { gap: 10px; }
-      .summary-amount-row { gap: 6px; }
-      .amount-input { height: 54px; border-radius: 14px; font-size: 26px; padding: 0 14px; }
-      .play-compact-input { height: 54px; border-radius: 14px; font-size: 22px; padding: 0 10px; }
-      .copy-square { width: 54px; height: 54px; flex-basis: 54px; border-radius: 14px; font-size: 22px; }
-      .summary-amount-row .copy-square { width: 36px; flex-basis: 36px; font-size: 18px; }
-      #panel-eurhalf .copy-square { width: 54px; flex-basis: 54px; font-size: 22px; }
-      .play-pair, .k-summary-input-pair { grid-template-columns: minmax(0, 1fr) 118px; gap: 10px; }
-      .kp-pair { grid-template-columns: minmax(0, 1fr) 118px 54px; gap: 10px; }
-      .lay-market-row { grid-template-columns: minmax(0, 1fr) repeat(2, clamp(49px, 17vw, 76px)); gap: 10px; }
-      .lay-market-row .amount-input,
-      .lay-market-row .play-compact-input { font-size: clamp(16px, 5vw, 20px); padding: 0 5px; }
-      .k-summary-card { padding: 10px 12px; margin-top: 9px; }
-      .k-summary-grid { grid-template-columns: minmax(0, 1fr) 54px minmax(0, 1fr); gap: 7px; }
-      .k-summary-grid label { margin-bottom: 5px; font-size: 12px; }
-      .k-summary-output { height: 44px; border-radius: 12px; font-size: 22px; padding: 0 8px; }
-      .k-summary-card .copy-square { width: 44px; height: 44px; flex-basis: 44px; border-radius: 11px; font-size: 19px; }
-    }
-
     .k-source-usd-active {
       background: #cfead1 !important;
       border-color: #5aa35f !important;
@@ -131,6 +105,36 @@
 
     .compact-label-center { text-align: center; }
   </style>
+  <style id="full-width-layout">
+    .tabs, .panel { width: 100%; }
+    .tabs { grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 8px; }
+    .tab { border-radius: 14px; padding: 13px 4px; font-size: clamp(13px, 4vw, 16px); }
+    .card { border-radius: 22px; padding: 22px; margin-top: 18px; }
+    .field + .field { margin-top: 18px; }
+    label { margin-bottom: 9px; font-size: 15px; }
+    .input-row { gap: 10px; }
+    .summary-amount-row { gap: 6px; }
+    .amount-input { height: 54px; border-radius: 14px; font-size: 26px; padding: 0 14px; }
+    .play-compact-input { height: 54px; border-radius: 14px; font-size: 22px; padding: 0 10px; }
+    .copy-square { width: 54px; height: 54px; flex-basis: 54px; border-radius: 14px; font-size: 22px; }
+    .summary-amount-row .copy-square { width: 36px; flex-basis: 36px; font-size: 18px; }
+    #panel-eurhalf .copy-square { width: 54px; flex-basis: 54px; font-size: 22px; }
+    .play-pair, .k-summary-input-pair { grid-template-columns: minmax(0, 1fr) 118px; gap: 10px; }
+    .kp-pair { grid-template-columns: minmax(0, 1fr) 118px 54px; gap: 10px; }
+    .lay-market-row { grid-template-columns: minmax(0, 1fr) repeat(2, clamp(49px, 17vw, 76px)); gap: 10px; }
+    .lay-market-row .amount-input,
+    .lay-market-row .play-compact-input { font-size: clamp(16px, 5vw, 20px); padding: 0 5px; }
+    .k-summary-card { padding: 10px 12px; margin-top: 9px; }
+    .k-summary-grid { grid-template-columns: minmax(0, 1fr) 54px minmax(0, 1fr); gap: 7px; }
+    .k-summary-grid label { margin-bottom: 5px; font-size: 12px; }
+    .k-summary-output { height: 44px; border-radius: 12px; font-size: 22px; padding: 0 8px; }
+    .k-summary-card .copy-square { width: 44px; height: 44px; flex-basis: 44px; border-radius: 11px; font-size: 19px; }
+  </style>
+  <script>
+    if (new URLSearchParams(window.location.search).get('vista') === 'compacta') {
+      document.getElementById('full-width-layout').media = 'not all';
+    }
+  </script>
 </head>
 <body>
   <main class="app">

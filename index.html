@@ -15,19 +15,20 @@
     * { box-sizing: border-box; }
     body { margin: 0; min-height: 100vh; background: #f3f4f6; color: #111827; }
     .app { max-width: 520px; margin: 0 auto; min-height: 100vh; padding: env(safe-area-inset-top) 16px calc(24px + env(safe-area-inset-bottom)); }
-    .tabs { padding-top: 18px; display: grid; grid-template-columns: repeat(4, 1fr); gap: 10px; }
-    .tab { border: 0; border-radius: 14px; padding: 13px 8px; font-size: 16px; font-weight: 800; background: #d1d5db; color: #111827; }
+    .tabs, .panel { width: 50%; }
+    .tabs { padding-top: 18px; display: grid; grid-template-columns: 1fr 1fr 1.6fr 1.6fr 1.3fr; gap: 3px; }
+    .tab { min-width: 0; min-height: 44px; border: 0; border-radius: 10px; padding: 0; font-size: clamp(10px, 3vw, 13px); font-weight: 800; white-space: nowrap; background: #d1d5db; color: #111827; }
     .tab.active { background: #111827; color: white; }
-    .panel { display: none; }
+    .panel { display: none; container-type: inline-size; }
     .panel.active { display: block; }
-    .card { background: white; border-radius: 22px; padding: 22px; margin-top: 18px; box-shadow: 0 8px 30px rgba(0,0,0,.06); }
-    .field + .field { margin-top: 18px; }
-    label { display: block; font-weight: 800; margin-bottom: 9px; font-size: 15px; }
-    .input-row { display: flex; gap: 10px; align-items: center; }
-    .amount-input { flex: 1; min-width: 0; height: 54px; border: 2px solid #d1d5db; border-radius: 14px; font-size: 26px; padding: 0 14px; outline: none; background: white; }
+    .card { background: white; border-radius: 14px; padding: 10px; margin-top: 12px; box-shadow: 0 8px 30px rgba(0,0,0,.06); }
+    .field + .field { margin-top: 10px; }
+    label { display: block; font-weight: 800; margin-bottom: 5px; font-size: 12px; }
+    .input-row { display: flex; gap: 4px; align-items: center; }
+    .amount-input { flex: 1; width: 100%; min-width: 0; height: 40px; border: 2px solid #d1d5db; border-radius: 10px; font-size: 16px; padding: 0 5px; outline: none; background: white; }
     .amount-input:focus { border-color: #111827; }
     .amount-input.result-highlight { background: #fff9bf; border-color: #f4c430; box-shadow: 0 0 0 3px rgba(244,196,48,.18); }
-    .copy-square { width: 54px; height: 54px; flex: 0 0 54px; border: 0; border-radius: 14px; background: #111827; color: white; font-size: 22px; font-weight: 800; cursor: pointer; display: grid; place-items: center; }
+    .copy-square { width: 28px; height: 40px; flex: 0 0 28px; border: 0; border-radius: 9px; padding: 0; background: #111827; color: white; font-size: 16px; font-weight: 800; cursor: pointer; display: grid; place-items: center; }
     .copy-square:disabled { opacity: .25; cursor: default; }
     .copy-square.copied { background: #166534; }
     .fee-wrap { display: flex; justify-content: flex-end; align-items: center; gap: 7px; margin-bottom: 12px; font-size: 12px; color: #6b7280; }
@@ -37,45 +38,48 @@
     .lay-output { height: 54px; border: 2px solid #f4c430; border-radius: 14px; font-size: 22px; padding: 0 12px; background: #fff9bf; color: #111827; width: 100%; outline: none; }
     .lay-output[readonly] { opacity: 1; -webkit-text-fill-color: #111827; }
     .lay-note { margin-top: 14px; font-size: 13px; color: #6b7280; text-align: center; }
-    .play-pair { display: grid; grid-template-columns: minmax(0, 1fr) 118px; gap: 10px; align-items: end; }
-    .play-compact-input { width: 100%; height: 54px; border: 2px solid #d1d5db; border-radius: 14px; font-size: 22px; padding: 0 10px; outline: none; background: white; text-align: center; }
+    .play-pair { display: grid; grid-template-columns: minmax(0, 1fr) 62px; gap: 6px; align-items: end; }
+    .play-compact-input { width: 100%; height: 40px; border: 2px solid #d1d5db; border-radius: 10px; font-size: 16px; padding: 0 3px; outline: none; background: white; text-align: center; }
     .play-compact-input:focus { border-color: #111827; }
     .play-yellow { background: #fff9bf; border-color: #f4c430; box-shadow: 0 0 0 3px rgba(244,196,48,.18); }
     .play-yellow[readonly] { opacity: 1; -webkit-text-fill-color: #111827; }
     .play-manual-blue { background: #dff3ff; border-color: #7cc7ee; }
     .play-manual-green { background: #e9f8e9; border-color: #9bd59b; }
     .play-win { margin-top: 18px; }
-    .kp-pair { display: grid; grid-template-columns: minmax(0, 1fr) 118px 54px; gap: 10px; align-items: end; }
+    .kp-pair { display: grid; grid-template-columns: minmax(0, 1fr) 62px 28px; gap: 6px; align-items: end; }
     .kp-win { margin-top: 18px; }
     .k-summary-inputs { margin-bottom: 18px; }
-    .k-summary-input-pair { display: grid; grid-template-columns: minmax(0, 1fr) 118px; gap: 10px; align-items: end; }
-    .lay-market-row { display: grid; grid-template-columns: minmax(0, 1fr) 102px 102px; gap: 10px; align-items: end; }
-    .lay-market-row .play-compact-input { font-size: 20px; padding: 0 8px; }
-    .summary-amount-row { gap: 6px; }
+    .k-summary-input-pair { display: grid; grid-template-columns: minmax(0, 1fr) 56px; gap: 6px; align-items: end; }
+    .lay-market-row { display: grid; grid-template-columns: minmax(0, 1fr) 56px 56px; gap: 6px; align-items: end; }
     .summary-amount-row .amount-input { width: 0; }
-    .summary-amount-row .copy-square { width: 36px; flex-basis: 36px; font-size: 18px; }
-    @media (max-width: 440px) {
-      .lay-market-row { grid-template-columns: minmax(0, 1fr) repeat(2, clamp(49px, 17vw, 76px)); }
-      .lay-market-row .amount-input,
-      .lay-market-row .play-compact-input { font-size: clamp(15px, 5vw, 20px); padding: 0 5px; }
-    }
     .lay-auto { background: #fff9bf; border-color: #f4c430; font-weight: 800; }
     .k-summary-card { border-radius: 16px; padding: 14px; margin-top: 12px; }
     .k-summary-green { background: #e9f8e9; border: 2px solid #9bd59b; }
     .k-summary-red { background: #fdecec; border: 2px solid #efaaaa; }
     .k-summary-orange { background: #fff1df; border: 2px solid #f1bd79; }
     .k-summary-title { font-weight: 900; font-size: 16px; margin-bottom: 10px; }
-    .k-summary-grid { display: grid; grid-template-columns: minmax(0,1fr) 54px minmax(0,1fr); gap: 10px; align-items: end; }
-    .k-summary-output { width: 100%; height: 50px; border-radius: 12px; border: 2px solid rgba(17,24,39,.18); padding: 0 10px; font-size: 22px; background: rgba(255,255,255,.45); color: #111827; outline: none; }
+    .k-summary-grid { display: grid; grid-template-columns: minmax(0, 1fr) 28px minmax(0, 1fr); gap: 5px; align-items: end; }
+    .k-summary-output { width: 100%; height: 36px; border-radius: 9px; border: 2px solid rgba(17,24,39,.18); padding: 0 4px; font-size: 16px; background: rgba(255,255,255,.45); color: #111827; outline: none; }
     .k-summary-output[readonly] { opacity: 1; -webkit-text-fill-color: #111827; }
 
-    .k-summary-card { padding: 10px 12px; margin-top: 9px; }
+    .k-summary-card { padding: 6px; margin-top: 7px; }
     .k-summary-title { display: none; }
-    .k-summary-grid { gap: 7px; }
-    .k-summary-grid label { margin-bottom: 5px; font-size: 12px; }
-    .k-summary-output { height: 44px; font-size: 22px; padding: 0 8px; }
-    .k-summary-card .copy-square { width: 44px; height: 44px; flex-basis: 44px; font-size: 19px; border-radius: 11px; }
+    .k-summary-grid label { font-size: 11px; }
+    .k-summary-card .copy-square { height: 36px; }
     .k-summary-inputs { margin-bottom: 10px; }
+
+    @container (max-width: 220px) {
+      .lay-market-row { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .lay-market-row > :first-child { grid-column: 1 / -1; }
+    }
+
+    @container (max-width: 168px) {
+      .card { padding: 8px; }
+      .k-summary-input-pair { grid-template-columns: minmax(0, 1fr); }
+      .k-summary-input-pair .compact-label-center { text-align: left; }
+      .k-summary-grid { grid-template-columns: minmax(0, 1fr) 28px; }
+      .k-summary-grid > :last-child { grid-column: 1 / -1; }
+    }
 
     .k-source-usd-active {
       background: #cfead1 !important;
@@ -109,6 +113,7 @@
       <button class="tab" data-tab="p" type="button">P</button>
       <button class="tab" data-tab="klay" type="button">K lay</button>
       <button class="tab" data-tab="play" type="button">P lay</button>
+      <button class="tab" data-tab="eurhalf" type="button">€/2</button>
     </div>
 
     <section id="panel-k" class="panel active">
@@ -657,6 +662,26 @@
           <input id="playloseWinOutput" class="amount-input play-yellow" aria-label="WIN por ganar el lay" readonly />
         </div>
       </div>
+    </section>
+
+    <section id="panel-eurhalf" class="panel">
+      <div class="card">
+        <div class="field">
+          <label for="eurHalfUsdInput">Dólares ($)</label>
+          <div class="input-row summary-amount-row">
+            <input id="eurHalfUsdInput" class="amount-input" inputmode="decimal" autocomplete="off" />
+            <button id="eurHalfUsdInputCopyBtn" class="copy-square" type="button" aria-label="Copiar dólares" disabled>⧉</button>
+          </div>
+        </div>
+        <div class="field">
+          <label for="eurHalfOutput">Euros (€)</label>
+          <div class="input-row summary-amount-row">
+            <input id="eurHalfOutput" class="amount-input result-highlight" readonly />
+            <button id="eurHalfOutputCopyBtn" class="copy-square" type="button" aria-label="Copiar euros" disabled>⧉</button>
+          </div>
+        </div>
+      </div>
+    </section>
   </main>
 
   <script>
@@ -859,18 +884,19 @@
       });
     }
 
-    async function copyKSummaryResult(inputId, btnId) {
+    async function copyKSummaryResult(inputId, btnId, format = value => value.replace(',', '.')) {
       const input = document.getElementById(inputId);
       const btn = document.getElementById(btnId);
-      const value = input.value.trim().replace(',', '.');
+      const value = input.value.trim();
       if (!value || btn.disabled) return;
+      const copyText = format(value);
 
       try {
         if (navigator.clipboard && window.isSecureContext) {
-          await navigator.clipboard.writeText(value);
+          await navigator.clipboard.writeText(copyText);
         } else {
           const temp = document.createElement('textarea');
-          temp.value = value;
+          temp.value = copyText;
           temp.setAttribute('readonly', '');
           temp.style.position = 'fixed';
           temp.style.opacity = '0';
@@ -2622,9 +2648,50 @@
       });
     });
 
+    const eurHalfUsdInput = document.getElementById('eurHalfUsdInput');
+    const eurHalfOutput = document.getElementById('eurHalfOutput');
+
+    function formatEurHalfCopy(value) {
+      const [integer, fraction = ''] = value.replace(',', '.').split('.');
+      return integer.replace(/^0+(?=\d)/, '') + '.' + fraction.padEnd(2, '0');
+    }
+
+    for (const input of [eurHalfUsdInput, eurHalfOutput]) {
+      const button = document.getElementById(input.id + 'CopyBtn');
+      button.addEventListener('click', () => copyKSummaryResult(input.id, button.id, formatEurHalfCopy));
+    }
+
+    function calculateEurHalf() {
+      const usd = eurHalfUsdInput.value.trim().replace(',', '.');
+      if (!cachedRate || parseAmount(usd) === null) {
+        eurHalfOutput.value = '';
+        updateSummaryAmountCopy(eurHalfOutput);
+        return;
+      }
+
+      // Redondear en céntimos enteros evita sumar un céntimo por errores de coma flotante.
+      const [dollars, fraction = ''] = usd.split('.');
+      const dollarCents = BigInt(dollars + fraction.padEnd(2, '0'));
+      const [mantissa, exponent = '0'] = String(cachedRate).split('e');
+      const [rateInteger, rateFraction = ''] = mantissa.split('.');
+      const rateDigits = BigInt(rateInteger + rateFraction);
+      const scale = rateFraction.length - Number(exponent);
+      const numerator = dollarCents * rateDigits * 10n ** BigInt(Math.max(0, -scale));
+      const denominator = 2n * 10n ** BigInt(Math.max(0, scale));
+      const euroCents = (numerator + denominator - 1n) / denominator;
+      const cents = String(euroCents % 100n).padStart(2, '0');
+      eurHalfOutput.value = (euroCents / 100n) + '.' + cents;
+      updateSummaryAmountCopy(eurHalfOutput);
+    }
+    eurHalfUsdInput.addEventListener('input', () => {
+      updateSummaryAmountCopy(eurHalfUsdInput);
+      calculateEurHalf();
+    });
+
     async function refreshRateAndRecalculate() {
       try {
         await refreshUsdEurRate(true);
+        calculateEurHalf();
         await calculateKSummary();
         await calculatePSummary();
         if (laySummaryState.k.activeSource) await calculateLaySummary('k');
